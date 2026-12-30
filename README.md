@@ -36,7 +36,7 @@ The admin is at http://localhost:4321/_emdash/admin. A new database gets its str
 ## Deploying
 
 ```bash
-pnpm wrangler login
+pnpm exec cf auth login
 pnpm run deploy
 ```
 

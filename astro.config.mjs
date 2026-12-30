@@ -11,6 +11,7 @@ import icon from "astro-icon";
 export default defineConfig({
     output: "server",
     adapter: cloudflare(),
+    site: "https://annieehler.com",
     image: {
         layout: "constrained",
         responsiveStyles: true,
