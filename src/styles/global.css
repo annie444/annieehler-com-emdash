@@ -19,14 +19,8 @@
 
 @theme inline {
   --font-chi: var(--font-chi-astro);
-  --font-brygada: var(--font-brygada-astro);
   --font-jetbrains: var(--font-jetbrains-astro);
-  --font-pixelify: var(--font-pixelify-astro);
-  --font-caveat: var(--font-caveat-astro);
-  --font-dynapuff: var(--font-dynapuff-astro);
-  --font-playwrite: var(--font-playwrite-astro);
   --font-suse: var(--font-suse-astro);
-  --font-tektur: var(--font-tektur-astro);
   --font-pixel: var(--font-jetbrains-astro);
 }
 
@@ -110,27 +104,51 @@
   --color-neutral-950: oklch(18.22% 0 0);
 
   /* Page */
-  --color-background: light-dark(var(--color-pink-50), var(--color-neutral-900));
-  --color-foreground: light-dark(var(--color-neutral-900), var(--color-neutral-50));
-  --color-foreground-dim: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+  --color-background: light-dark(
+    var(--color-pink-50),
+    var(--color-neutral-900)
+  );
+  --color-foreground: light-dark(
+    var(--color-neutral-900),
+    var(--color-neutral-50)
+  );
+  --color-foreground-dim: light-dark(
+    var(--color-neutral-800),
+    var(--color-neutral-200)
+  );
   --color-muted: light-dark(var(--color-neutral-600), var(--color-neutral-400));
   --color-link: light-dark(var(--color-blue-700), var(--color-blue-300));
 
   /* Dialogs, rows and buttons */
-  --color-grey-light: light-dark(var(--color-neutral-50), var(--color-neutral-800));
-  --color-grey-medium: light-dark(var(--color-neutral-100), var(--color-neutral-700));
-  --color-grey-dark: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+  --color-grey-light: light-dark(
+    var(--color-neutral-50),
+    var(--color-neutral-800)
+  );
+  --color-grey-medium: light-dark(
+    var(--color-neutral-100),
+    var(--color-neutral-700)
+  );
+  --color-grey-dark: light-dark(
+    var(--color-neutral-200),
+    var(--color-neutral-600)
+  );
   --color-row-hover: light-dark(var(--color-blue-100), var(--color-blue-800));
 
   /* Window chrome */
   --color-ink: light-dark(var(--color-neutral-900), var(--color-neutral-100));
   --color-paper: light-dark(var(--color-neutral-50), var(--color-neutral-900));
   --color-bar: light-dark(var(--color-neutral-100), var(--color-neutral-800));
-  --color-stripe: light-dark(var(--color-neutral-900), var(--color-neutral-500));
+  --color-stripe: light-dark(
+    var(--color-neutral-900),
+    var(--color-neutral-500)
+  );
 
   /* Accents and status badges */
   --color-accent: light-dark(var(--color-blue-200), var(--color-blue-700));
-  --color-accent-hover: light-dark(var(--color-blue-300), var(--color-blue-600));
+  --color-accent-hover: light-dark(
+    var(--color-blue-300),
+    var(--color-blue-600)
+  );
   --color-ok: light-dark(var(--color-green-200), var(--color-green-800));
   --color-on-ok: light-dark(var(--color-green-800), var(--color-green-200));
   --color-warn: light-dark(var(--color-yellow-200), var(--color-yellow-800));
