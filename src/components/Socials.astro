@@ -1,0 +1,36 @@
+---
+/** Buttons for the "socials" menu. The icon is picked from each link's URL. */
+import { getMenuWithCacheHint } from "emdash";
+import Button from "@components/ui/Button.astro";
+import Email from "@components/icons/pixel/Email.astro";
+import Github from "@components/icons/pixel/Github.astro";
+import LinkedIn from "@components/icons/pixel/LinkedIn.astro";
+
+const { data: menu, cacheHint } = await getMenuWithCacheHint("socials");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const iconFor = (url: string) =>
+  url.startsWith("mailto:")
+    ? Email
+    : url.includes("github.com")
+      ? Github
+      : url.includes("linkedin.com")
+        ? LinkedIn
+        : null;
+---
+
+{
+  menu?.items.map((item) => {
+    const Icon = iconFor(item.url);
+    return (
+      <Button
+        href={item.url}
+        target={item.target}
+        rel={item.target === "_blank" ? "me noopener noreferrer" : "me"}
+      >
+        {Icon && <Icon size={24} class="fill-foreground" aria-hidden="true" />}
+        {item.label}
+      </Button>
+    );
+  })
+}

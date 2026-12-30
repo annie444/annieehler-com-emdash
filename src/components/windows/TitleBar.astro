@@ -1,0 +1,28 @@
+---
+/** The striped title bar shared by Window and AccordionWindow. Its controls are decorative. */
+import Close from "@components/icons/Close.astro";
+import Minimize from "@components/icons/Minimize.astro";
+import Resize from "@components/icons/Resize.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const control = "relative block flex-none fill-paper stroke-ink";
+---
+
+<div
+  class="window-title my-0.5 flex h-6 items-center bg-[linear-gradient(var(--color-stripe)_50%,transparent_50%)] px-1 py-0.5"
+>
+  <Close aria-hidden="true" size="22px" class={`${control} ml-2`} />
+  <span
+    class="font-chi bg-paper mx-auto min-w-0 truncate px-2 text-center text-2xl/tight font-bold"
+  >
+    {title}
+  </span>
+  <div class="mr-3 flex flex-none items-center">
+    <Resize aria-hidden="true" size="22px" class={control} />
+    <Minimize aria-hidden="true" size="22px" class={control} />
+  </div>
+</div>

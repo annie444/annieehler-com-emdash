@@ -1,136 +1,61 @@
 ---
 /**
- * Base Window Component - System 8.0 Style
+ * A System 8 window: title bar, optional bar, content, optional footer.
  *
- * A reusable window chrome component that provides the classic Mac OS System 8.0
- * window appearance with title bar, control buttons, and content area.
- *
- * Variants:
- * - standard: Default window with all controls
- * - finder: Window optimized for file browser views (adds toolbar slot)
- * - editor: Window optimized for text content (adds menu bar slot)
- * - dialog: Simpler window for dialogs (no resize/minimize)
+ * - finder: file browser, with a "toolbar" slot
+ * - editor: text editor, with a decorative menu bar and a "footer" slot
  */
-import Resize from "@components/icons/Resize.astro";
-import Minimize from "@components/icons/Minimize.astro";
-import Close from "@components/icons/Close.astro";
+import TitleBar from "./TitleBar.astro";
 
 interface Props {
   title: string;
-  variant?: "standard" | "finder" | "editor" | "dialog";
-  showControls?: boolean;
+  variant?: "standard" | "finder" | "editor";
   class?: string;
 }
 
-const {
-  title,
-  variant = "standard",
-  showControls = true,
-  class: className = "",
-} = Astro.props;
-
-const showResizeMinimize = variant !== "dialog" && showControls;
-const showClose = showControls;
+const { title, variant = "standard", class: className } = Astro.props;
+const bar = "border-t-rem border-ink bg-bar flex-none border-solid px-3 py-1";
 ---
 
-<article
+<div
   class:list={[
-    "window-item harsh-neutral-600 font-pixel border-em flex flex-col overflow-hidden border-solid",
-    "border-neutral-900 bg-neutral-50",
-    "dark:border-neutral-100 dark:bg-neutral-900",
+    "harsh-neutral-600 font-pixel border-em border-ink bg-paper flex flex-col overflow-hidden border-solid",
     className,
   ]}
 >
-  <!-- Title Bar -->
-  <header
-    class="window-title my-0.5 flex h-6 flex-none items-center bg-[linear-gradient(var(--color-neutral-900)_50%,transparent_50%)] px-1 py-0.5 dark:bg-[linear-gradient(var(--color-neutral-500)_50%,transparent_50%)]"
-  >
-    {
-      showClose && (
-        <Close
-          aria-label="Close window"
-          size="22px"
-          class="relative ml-2 block cursor-pointer fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-          role="button"
-        />
-      )
-    }
-    <span
-      class="font-chi mx-auto cursor-default bg-neutral-50 px-2 text-center text-2xl/tight font-bold dark:bg-neutral-900"
-    >
-      {title}
-    </span>
-    {
-      showResizeMinimize && (
-        <div class="mr-3 flex flex-row items-center">
-          <Resize
-            aria-label="Resize window"
-            size="22px"
-            class="relative block cursor-pointer fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-            role="button"
-          />
-          <Minimize
-            aria-label="Minimize window"
-            size="22px"
-            class="relative block cursor-pointer fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-            role="button"
-          />
-        </div>
-      )
-    }
-  </header>
+  <TitleBar title={title} />
 
-  <!-- Menu Bar (editor variant only) -->
   {
     variant === "editor" && (
-      <div class="border-t-rem flex flex-none flex-row border-solid border-neutral-900 bg-neutral-100 px-2 py-1 dark:border-neutral-100 dark:bg-neutral-800">
-        <slot name="menubar">
-          <span class="font-chi text-sm opacity-60">File</span>
-          <span class="font-chi ml-4 text-sm opacity-60">Edit</span>
-        </slot>
+      <div
+        class:list={[bar, "font-chi flex gap-6 text-sm select-none"]}
+        aria-hidden="true"
+      >
+        <span>File</span>
+        <span>Edit</span>
+        <span>Format</span>
       </div>
     )
   }
-
-  <!-- Toolbar (finder variant only) -->
   {
     variant === "finder" && (
-      <div class="border-t-rem flex flex-none flex-col border-solid border-neutral-900 bg-neutral-100 px-3 py-1.5 dark:border-neutral-100 dark:bg-neutral-800">
+      <div class={bar}>
         <slot name="toolbar" />
       </div>
     )
   }
 
-  <!-- Divider line -->
-  <div
-    class="border-t-rem flex flex-none flex-row justify-between border-solid border-neutral-900 dark:border-neutral-100"
-  >
-  </div>
-
-  <!-- Content Area -->
-  <div class="window-pane flex-1 overflow-auto">
+  <div class="border-t-rem border-ink flex-1 overflow-auto border-solid">
     <slot />
   </div>
 
-  <!-- Footer (optional, for editor variant) -->
   {
     variant === "editor" && (
-      <div class="border-t-rem flex flex-none flex-row items-center justify-between border-solid border-neutral-900 bg-neutral-100 px-3 py-1 dark:border-neutral-100 dark:bg-neutral-800">
+      <div class:list={[bar, "font-chi flex justify-between gap-4 text-sm"]}>
         <slot name="footer">
-          <span class="font-chi text-xs opacity-60">Ready</span>
+          <span aria-hidden="true">Ready</span>
         </slot>
       </div>
     )
   }
-</article>
-
-<style is:global>
-  .window-pane {
-    overflow-y: scroll;
-  }
-
-  .window-title {
-    background-size: 7% 16%;
-    background-clip: content-box;
-  }
-</style>
+</div>

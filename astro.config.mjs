@@ -20,9 +20,8 @@ export default defineConfig({
             // Keep light-dark() native so the footer theme switcher works in
             // production. For older browsers, Lightning CSS otherwise rewrites
             // it into variables that follow only prefers-color-scheme, which the
-            // :root.light / :root.dark color-scheme rules in Base.astro can't
-            // reach. Browsers without light-dark() get the light fallback in
-            // tokens.css.
+            // :root.light / :root.dark color-scheme rules in global.css can't
+            // reach.
             lightningcss: { exclude: Features.LightDark },
         },
         plugins: [tailwindcss()],

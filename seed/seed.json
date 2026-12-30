@@ -3,13 +3,13 @@
   "version": "1",
   "defaultLocale": "en",
   "meta": {
-    "name": "Developer Portfolio",
-    "description": "A OSX inspired portfolio for developers, with a blog",
+    "name": "annieehler.com",
+    "description": "A retro Mac OS-style developer portfolio with a blog",
     "author": "Annie Ehler"
   },
   "settings": {
-    "title": "DevOSX",
-    "tagline": "Developing the future of technology.",
+    "title": "Analetta Ehler",
+    "tagline": "An ongoing exploration of how we build, break, and believe in systems - weaving together software, science, and the quiet enchantment of making order from chaos.",
     "postsPerPage": 12,
     "dateFormat": "MMM dd, yyyy",
     "timezone": "America/Los_Angeles",
@@ -81,311 +81,6 @@
           ]
         }
       ]
-    },
-    {
-      "slug": "portfolio_project",
-      "label": "Project",
-      "description": "A featured project",
-      "icon": "pencil-ruler",
-      "category": "Portfolio",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "title",
-              "label": "Title",
-              "type": "string",
-              "required": true,
-              "validation": {
-                "maxLength": 160
-              }
-            },
-            {
-              "slug": "project_status",
-              "label": "Status",
-              "type": "select",
-              "validation": {
-                "options": [
-                  "completed",
-                  "in-progress",
-                  "archived"
-                ]
-              }
-            },
-            {
-              "slug": "description",
-              "label": "Description",
-              "type": "text",
-              "required": true
-            },
-            {
-              "slug": "problem",
-              "label": "Problem",
-              "type": "text",
-              "required": false
-            },
-            {
-              "slug": "constraints",
-              "label": "Constraints",
-              "type": "repeater",
-              "required": false,
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "constraint",
-                    "label": "Constraint",
-                    "type": "text",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "slug": "approach",
-              "label": "Approach",
-              "type": "text",
-              "required": false
-            },
-            {
-              "slug": "result",
-              "label": "Result",
-              "type": "text",
-              "required": false
-            },
-            {
-              "slug": "code_url",
-              "label": "Code URL",
-              "type": "url",
-              "required": false,
-              "validation": {
-                "pattern": "^https?://"
-              }
-            },
-            {
-              "slug": "live_url",
-              "label": "Live URL",
-              "type": "url",
-              "required": false,
-              "validation": {
-                "pattern": "^https?://"
-              }
-            },
-            {
-              "slug": "screenshots",
-              "label": "Screenshots",
-              "type": "repeater",
-              "required": false,
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "image",
-                    "label": "Image",
-                    "type": "image",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "slug": "tags",
-              "label": "Tags",
-              "type": "repeater",
-              "required": false,
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "tag",
-                    "label": "Tag",
-                    "type": "string",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "portfolio_contact",
-      "label": "Contact details",
-      "description": "A heading, an introduction, a large email link and other details, followed by the social profiles from Settings. As the first block, it is the page heading.",
-      "icon": "envelope-simple",
-      "category": "Portfolio",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "heading",
-              "label": "Heading",
-              "type": "string",
-              "required": true,
-              "defaultValue": "Get in touch",
-              "validation": {
-                "maxLength": 80
-              }
-            },
-            {
-              "slug": "label",
-              "label": "Small label",
-              "type": "string",
-              "validation": {
-                "maxLength": 40
-              }
-            },
-            {
-              "slug": "intro",
-              "label": "Introduction",
-              "type": "text",
-              "validation": {
-                "maxLength": 400
-              }
-            },
-            {
-              "slug": "email",
-              "label": "Email address",
-              "type": "string",
-              "required": true,
-              "validation": {
-                "maxLength": 254,
-                "pattern": "^[^\\s@:/]+@[^\\s@:/]+\\.[^\\s@:/]+$"
-              }
-            },
-            {
-              "slug": "email_label",
-              "label": "Label above the email in the details",
-              "type": "string",
-              "defaultValue": "Email",
-              "validation": {
-                "maxLength": 40
-              }
-            },
-            {
-              "slug": "details",
-              "label": "Other details",
-              "type": "repeater",
-              "validation": {
-                "maxItems": 6,
-                "subFields": [
-                  {
-                    "slug": "label",
-                    "label": "Label",
-                    "type": "string",
-                    "required": true
-                  },
-                  {
-                    "slug": "text",
-                    "label": "Text",
-                    "type": "string",
-                    "required": true
-                  },
-                  {
-                    "slug": "note",
-                    "label": "Note (smaller, below the text)",
-                    "type": "string"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "portfolio_experience",
-      "label": "Experience",
-      "description": "Past job",
-      "icon": "briefcase",
-      "category": "Portfolio",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "company",
-              "label": "Company",
-              "type": "string",
-              "required": true
-            },
-            {
-              "slug": "role",
-              "label": "Role",
-              "type": "string",
-              "required": true
-            },
-            {
-              "slug": "location",
-              "label": "Location",
-              "type": "string",
-              "required": false
-            },
-            {
-              "slug": "start_date",
-              "label": "Start Date",
-              "type": "datetime",
-              "required": true
-            },
-            {
-              "slug": "end_date",
-              "label": "End Date",
-              "type": "datetime",
-              "required": false
-            },
-            {
-              "slug": "description",
-              "label": "Description",
-              "type": "text",
-              "required": true
-            },
-            {
-              "slug": "link",
-              "label": "Homepage",
-              "type": "url",
-              "required": false,
-              "validation": {
-                "pattern": "^https?://"
-              }
-            },
-            {
-              "slug": "highlights",
-              "label": "Highlights",
-              "type": "repeater",
-              "required": false,
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "highlight",
-                    "label": "Highlight",
-                    "type": "text",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "slug": "tags",
-              "label": "Tags",
-              "type": "repeater",
-              "required": false,
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "tag",
-                    "label": "Tag",
-                    "type": "string",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
     }
   ],
   "collections": [
@@ -393,7 +88,7 @@
       "slug": "pages",
       "label": "Pages",
       "labelSingular": "Page",
-      "description": "About, Contact, the home page (slug home, shown at /) and any other page, each at /{slug}.",
+      "description": "Home (slug home, shown at /) and Contact (slug contact).",
       "sortOrder": 2,
       "supports": [
         "drafts",
@@ -419,7 +114,7 @@
         },
         {
           "slug": "cta",
-          "label": "Header",
+          "label": "About window",
           "type": "blocks",
           "validation": {
             "allowedTypes": [
@@ -440,51 +135,400 @@
           }
         },
         {
-          "slug": "work_experience",
-          "label": "Work Experience",
-          "type": "blocks",
+          "slug": "resume",
+          "label": "Résumé (PDF, Home page only)",
+          "type": "file",
           "validation": {
-            "allowedTypes": [
-              "portfolio_experience"
-            ],
-            "maxItems": 40
+            "allowedMimeTypes": [
+              "application/pdf"
+            ]
+          }
+        }
+      ],
+      "icon": "file-text"
+    },
+    {
+      "slug": "experience",
+      "label": "Experience",
+      "labelSingular": "Job",
+      "description": "Jobs in the Work History window on the home page, newest first.",
+      "icon": "briefcase",
+      "sortOrder": 3,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "routable": false,
+      "titleField": "company",
+      "dateField": "start_date",
+      "admin": {
+        "listColumns": [
+          "role",
+          "start_date"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "company",
+          "label": "Company",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "role",
+          "label": "Role",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "start_date",
+          "label": "Start Date",
+          "type": "datetime",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "slug": "end_date",
+          "label": "End Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "link",
+          "label": "Homepage",
+          "type": "url",
+          "required": false,
+          "validation": {
+            "pattern": "^https?://"
           }
         },
         {
-          "slug": "projects",
-          "label": "Projects",
-          "type": "blocks",
+          "slug": "highlights",
+          "label": "Highlights",
+          "type": "repeater",
+          "required": false,
           "validation": {
-            "allowedTypes": [
-              "portfolio_project"
-            ],
-            "maxItems": 80
+            "subFields": [
+              {
+                "slug": "highlight",
+                "label": "Highlight",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "description": "Project windows on the home page, ordered by Position.",
+      "icon": "pencil-ruler",
+      "sortOrder": 4,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "routable": false,
+      "admin": {
+        "listColumns": [
+          "position",
+          "project_status"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 160
+          },
+          "searchable": true
+        },
+        {
+          "slug": "position",
+          "label": "Position (lowest first)",
+          "type": "integer",
+          "required": true,
+          "defaultValue": 100,
+          "indexed": true
+        },
+        {
+          "slug": "project_status",
+          "label": "Status",
+          "type": "select",
+          "validation": {
+            "options": [
+              "completed",
+              "in-progress",
+              "archived"
+            ]
           }
         },
         {
-          "slug": "layout",
-          "label": "Layout",
-          "type": "blocks",
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "problem",
+          "label": "Problem",
+          "type": "text",
+          "required": false
+        },
+        {
+          "slug": "constraints",
+          "label": "Constraints",
+          "type": "repeater",
+          "required": false,
           "validation": {
-            "allowedTypes": [
-              "portfolio_project",
-              "portfolio_contact",
-              "portfolio_experience",
-              "portfolio_window",
-              "portfolio_skills"
-            ],
-            "maxItems": 100
+            "subFields": [
+              {
+                "slug": "constraint",
+                "label": "Constraint",
+                "type": "text",
+                "required": true
+              }
+            ]
           }
+        },
+        {
+          "slug": "approach",
+          "label": "Approach",
+          "type": "text",
+          "required": false
+        },
+        {
+          "slug": "result",
+          "label": "Result",
+          "type": "text",
+          "required": false
+        },
+        {
+          "slug": "code_url",
+          "label": "Code URL",
+          "type": "url",
+          "required": false,
+          "validation": {
+            "pattern": "^https?://"
+          }
+        },
+        {
+          "slug": "live_url",
+          "label": "Live URL",
+          "type": "url",
+          "required": false,
+          "validation": {
+            "pattern": "^https?://"
+          }
+        },
+        {
+          "slug": "screenshots",
+          "label": "Screenshots",
+          "type": "repeater",
+          "required": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "labelSingular": "Post",
+      "description": "Blog posts, listed at /blog.",
+      "icon": "article",
+      "sortOrder": 1,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/blog/{slug}",
+      "dateField": "publishedAt",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "searchable": true,
+          "validation": {
+            "maxLength": 300
+          }
+        },
+        {
+          "slug": "featured_image",
+          "label": "Cover image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
         }
       ]
     }
   ],
-  "taxonomies": [],
+  "taxonomies": [
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": [
+        "posts",
+        "projects",
+        "experience"
+      ],
+      "terms": [
+        {
+          "slug": "ansible",
+          "label": "Ansible"
+        },
+        {
+          "slug": "bioinformatics-computational-biology",
+          "label": "Bioinformatics / Computational Biology"
+        },
+        {
+          "slug": "cloudflare",
+          "label": "Cloudflare"
+        },
+        {
+          "slug": "containerization-docker-podman",
+          "label": "Containerization (Docker/Podman)"
+        },
+        {
+          "slug": "embedded",
+          "label": "Embedded"
+        },
+        {
+          "slug": "freeipa",
+          "label": "FreeIPA"
+        },
+        {
+          "slug": "full-stack",
+          "label": "Full-Stack"
+        },
+        {
+          "slug": "grafana-prometheus",
+          "label": "Grafana / Prometheus"
+        },
+        {
+          "slug": "high-performance-computing-hpc",
+          "label": "High-Performance Computing (HPC)"
+        },
+        {
+          "slug": "image-processing-segmentation",
+          "label": "Image Processing & Segmentation"
+        },
+        {
+          "slug": "linux",
+          "label": "Linux"
+        },
+        {
+          "slug": "machine-learning",
+          "label": "Machine Learning"
+        },
+        {
+          "slug": "no-std",
+          "label": "no_std"
+        },
+        {
+          "slug": "opencv",
+          "label": "OpenCV"
+        },
+        {
+          "slug": "postgresql",
+          "label": "PostgreSQL"
+        },
+        {
+          "slug": "python",
+          "label": "Python"
+        },
+        {
+          "slug": "rf",
+          "label": "RF"
+        },
+        {
+          "slug": "rust",
+          "label": "Rust"
+        },
+        {
+          "slug": "serverless",
+          "label": "Serverless"
+        },
+        {
+          "slug": "slurm",
+          "label": "SLURM"
+        },
+        {
+          "slug": "stripe",
+          "label": "Stripe"
+        },
+        {
+          "slug": "system-design",
+          "label": "System Design"
+        },
+        {
+          "slug": "typography",
+          "label": "Typography"
+        },
+        {
+          "slug": "web",
+          "label": "Web"
+        }
+      ]
+    }
+  ],
   "menus": [
     {
       "name": "primary",
       "label": "Primary navigation",
       "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
         {
           "type": "custom",
           "label": "Blog",
@@ -499,17 +543,416 @@
     },
     {
       "name": "socials",
-      "label": "Socials",
+      "label": "Connect",
       "items": [
         {
           "type": "custom",
-          "label": "Start a conversation",
-          "url": "/contact"
+          "label": "LinkedIn",
+          "url": "https://linkedin.com/in/annie444",
+          "target": "_blank"
+        },
+        {
+          "type": "custom",
+          "label": "GitHub",
+          "url": "https://github.com/annie444",
+          "target": "_blank"
+        },
+        {
+          "type": "custom",
+          "label": "Email",
+          "url": "mailto:annie.ehler.4@gmail.com"
         }
       ]
     }
   ],
   "content": {
-    "pages": []
+    "pages": [
+      {
+        "id": "page-home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "cta": [
+            {
+              "_type": "portfolio_window",
+              "_version": 1,
+              "_key": "0c10ed0d-5d01-4993-a138-fc1b5ed1aef1",
+              "title": "whoami.txt",
+              "body": "I'm a systems and software engineer focused on building resilient, well-designed infrastructure for scientific and data-intensive work. My experience spans distributed storage, containerized platforms, low-level systems programming, and large-scale operational environments. I write about engineering as both practice and philosophy - documenting lessons learned, exploring design tradeoffs, and treating infrastructure not as assembly, but as a deliberate craft."
+            }
+          ],
+          "skills": [
+            {
+              "_type": "portfolio_skills",
+              "_version": 1,
+              "_key": "skills-languages",
+              "category": "Languages",
+              "skills": [
+                {
+                  "skill": "Rust"
+                },
+                {
+                  "skill": "C"
+                },
+                {
+                  "skill": "C++"
+                },
+                {
+                  "skill": "JS/TS"
+                },
+                {
+                  "skill": "Python"
+                },
+                {
+                  "skill": "R"
+                },
+                {
+                  "skill": "MATLAB"
+                },
+                {
+                  "skill": "Java"
+                },
+                {
+                  "skill": "Perl"
+                },
+                {
+                  "skill": "Assembly"
+                }
+              ]
+            },
+            {
+              "_type": "portfolio_skills",
+              "_version": 1,
+              "_key": "skills-frameworks",
+              "category": "Frameworks",
+              "skills": [
+                {
+                  "skill": "PyTorch"
+                },
+                {
+                  "skill": "Tensorflow"
+                },
+                {
+                  "skill": "eBPF"
+                },
+                {
+                  "skill": "Svelte"
+                },
+                {
+                  "skill": "React"
+                },
+                {
+                  "skill": "Vue"
+                },
+                {
+                  "skill": "Astro"
+                }
+              ]
+            },
+            {
+              "_type": "portfolio_skills",
+              "_version": 1,
+              "_key": "skills-tools",
+              "category": "Tools",
+              "skills": [
+                {
+                  "skill": "Node.js"
+                },
+                {
+                  "skill": "Git"
+                },
+                {
+                  "skill": "PostgreSQL"
+                },
+                {
+                  "skill": "MongoDB"
+                },
+                {
+                  "skill": "Docker/Podman"
+                },
+                {
+                  "skill": "Figma"
+                },
+                {
+                  "skill": "Ceph FS"
+                },
+                {
+                  "skill": "ZFS"
+                },
+                {
+                  "skill": "Gluster FS"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-contact",
+        "slug": "contact",
+        "status": "published",
+        "data": {
+          "title": "Contact",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Email is the best way to reach me.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "experience": [
+      {
+        "id": "experience-systems-engineer-ipac-caltech",
+        "slug": "systems-engineer-ipac-caltech",
+        "status": "published",
+        "data": {
+          "company": "IPAC/Caltech",
+          "role": "Systems Engineer",
+          "location": "Pasadena, CA",
+          "start_date": "2023-12-04T00:00:00.000Z",
+          "description": "Lead systems and software engineer for NASA’s NEO Surveyor mission and the joint ESA-NASA Euclid project, owning the design and implementation of mission-critical infrastructure while actively integrating and optimizing large scientific codebases under strict NASA FIPS compliance requirements. Architected the end-to-end hardware and data platform for a 12-year mission lifecycle and provided technical leadership across IPAC by establishing sustainable systems architecture, development standards, and cross-team engineering practices.",
+          "highlights": [
+            {
+              "highlight": "Designed and deployed a multi-tier distributed storage architecture (CephFS with ZFS/NFSv4 archival tiers), replacing legacy single-server NFSv3 and eliminating major I/O bottlenecks for mission pipelines."
+            },
+            {
+              "highlight": "Modernized IPAC-wide infrastructure by leading migrations from legacy IdM and ad-hoc scripts to FreeIPA, Ansible, image-based provisioning, and automated CI/CD workflows."
+            },
+            {
+              "highlight": "Acted as software engineer for scientific teams, reviewing and contributing production code, designing custom services and daemons, and integrating heterogeneous scientific software across many languages."
+            },
+            {
+              "highlight": "Delivered significant performance and reliability improvements, including 3x baseline data-processing throughput (up to 30x in I/O-bound stages) and a 200x reduction in ingress latency from a reimplementation of packet decompression in Rust."
+            }
+          ],
+          "link": "https://www.ipac.caltech.edu/"
+        },
+        "taxonomies": {
+          "tag": [
+            "linux",
+            "freeipa",
+            "rust",
+            "grafana-prometheus",
+            "ansible",
+            "postgresql",
+            "python",
+            "system-design",
+            "containerization-docker-podman"
+          ]
+        }
+      },
+      {
+        "id": "experience-co-founder-wardrobe-depot",
+        "slug": "co-founder-wardrobe-depot",
+        "status": "published",
+        "data": {
+          "company": "Wardrobe Depot",
+          "role": "Technical Co-Founder",
+          "location": "Los Angeles, CA",
+          "start_date": "2021-10-01T00:00:00.000Z",
+          "description": "Technical co-founder responsible for the end-to-end design and implementation of a custom rental commerce platform after determining that existing SaaS and e-commerce solutions could not meet operational needs. Architected a production-ready, cloud-agnostic backend and supporting applications, owning all core software, data modeling, and infrastructure decisions from initial concept through a fully functional prototype.",
+          "highlights": [
+            {
+              "highlight": "Designed and implemented a complete custom rental backend in Rust (Axum), covering user registration and management, inventory and insurance tracking, rental scheduling, payments, and multi-warehouse logistics, exposed via a versioned REST, gRPC, and GraphQL APIs."
+            },
+            {
+              "highlight": "Built a modular service architecture with dedicated backend services and a Rust-based framework for background jobs, alongside a reusable TypeScript SDK (Axios) used across frontend applications."
+            },
+            {
+              "highlight": "Developed three distinct frontend applications—a public marketplace prototype, an internal operations/admin dashboard, and a customer account portal—supporting rental workflows, delivery routing, payments, and support interactions."
+            },
+            {
+              "highlight": "Architected a flexible, cloud-agnostic deployment model supporting both serverless execution and containerized Kubernetes deployments, with a PostgreSQL schema designed to run on Supabase, managed cloud databases, or self-hosted infrastructure; deployment currently dormant due to capital constraints."
+            }
+          ],
+          "end_date": "2023-12-30T00:00:00.000Z"
+        },
+        "taxonomies": {
+          "tag": [
+            "serverless",
+            "stripe",
+            "system-design",
+            "postgresql",
+            "containerization-docker-podman"
+          ]
+        }
+      },
+      {
+        "id": "experience-bioinformatician-university-of-iowa",
+        "slug": "bioinformatician-university-of-iowa",
+        "status": "published",
+        "data": {
+          "company": "University of Iowa",
+          "role": "Bioinformatician",
+          "location": "Iowa City, IA",
+          "start_date": "2016-06-01T00:00:00.000Z",
+          "description": "Bioinformatician who transitioned from manual laboratory analysis to designing automated, high-performance computational pipelines for large-scale biological imaging and multi-omics data. Led the development and optimization of image processing, transcriptomic, and proteomic workflows, combining algorithmic improvements with HPC scheduling to dramatically reduce analysis time and enable new scientific discoveries.",
+          "highlights": [
+            {
+              "highlight": "Automated microscopy image analysis by developing Python pipelines using OpenCV and Pillow for cell segmentation and quantification, replacing manual counting and intensity measurements and enabling scalable analysis across multiple staining protocols."
+            },
+            {
+              "highlight": "Designed and optimized high-throughput transcriptomic and proteomic analysis pipelines using Kallisto and custom Python tooling, orchestrated via SLURM on a university supercomputing cluster."
+            },
+            {
+              "highlight": "Achieved orders-of-magnitude performance improvements by optimizing algorithms and workflows, reducing end-to-end multi-omics analysis from days on HPC systems to ~15 minutes on a consumer-grade laptop."
+            },
+            {
+              "highlight": "Conducted advanced computational research including early machine-learning approaches for tracking radioactive beads through 3D fMRI data, addressing complex object association and clustering challenges; contributed to multiple peer-reviewed publications."
+            }
+          ],
+          "end_date": "2018-08-24T00:00:00.000Z",
+          "link": "https://pbi.medicine.uiowa.edu/lung-biology-and-cystic-fibrosis-research-center"
+        },
+        "taxonomies": {
+          "tag": [
+            "opencv",
+            "high-performance-computing-hpc",
+            "slurm",
+            "bioinformatics-computational-biology",
+            "machine-learning",
+            "image-processing-segmentation",
+            "python"
+          ]
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "project-xod",
+        "slug": "xod",
+        "status": "published",
+        "data": {
+          "title": "XOD",
+          "position": 10,
+          "description": "Standard tools like \"bc\" don’t support bitwise operations or control flow, making it difficult to reason about binary data when debugging embedded and wireless systems.",
+          "constraints": [
+            {
+              "constraint": "The tool needed to run entirely in the terminal with minimal dependencies."
+            },
+            {
+              "constraint": "Expressions and operations had to be inspectable and repeatable across sessions."
+            },
+            {
+              "constraint": "The language design needed to stay focused on bitwise reasoning rather than general-purpose scripting."
+            }
+          ],
+          "approach": "I designed and implemented a small interpreted language in Rust, including a parser, AST, interpreter, REPL, completions engine, and Tree-sitter grammar, with built-in documentation to support interactive use.",
+          "result": "The final tool functions as a usable bitwise calculator and exploration environment, installable via crates.io. While still rough in places, it works end-to-end and served as a deep practical dive into language and interpreter design.",
+          "code_url": "https://github.com/annie444/xod",
+          "live_url": "https://crates.io/crates/xod",
+          "project_status": "completed"
+        }
+      },
+      {
+        "id": "project-pgconfig",
+        "slug": "pgconfig",
+        "status": "published",
+        "data": {
+          "title": "PGConfig",
+          "position": 20,
+          "description": "A low-resource API that generates optimized PostgreSQL configurations based on available system resources and outputs them in a machine-friendly format.",
+          "constraints": [
+            {
+              "constraint": "Config generation needed to be deterministic and lightweight enough for frequent, automated use."
+            },
+            {
+              "constraint": "The API had to support multiple PostgreSQL versions with differing tunable defaults."
+            },
+            {
+              "constraint": "Output formats needed to be easily consumable by tools like Ansible."
+            }
+          ],
+          "approach": "I built a small API that applies established PostgreSQL tuning heuristics alongside custom logic to derive configuration values from CPU, memory, and other system constraints, emitting results as structured data rather than raw config files.",
+          "result": "The service produces version-aware, optimized PostgreSQL configurations suitable for automation and repeatable deployments. It’s complete for current and recent PostgreSQL releases and designed to be maintained as new versions are released.",
+          "code_url": "https://github.com/annie444/pgconfig",
+          "live_url": "https://pgconfig.com",
+          "project_status": "completed"
+        }
+      },
+      {
+        "id": "project-font-kit",
+        "slug": "font-kit",
+        "status": "published",
+        "data": {
+          "title": "Font Kit",
+          "position": 30,
+          "description": "A lightweight web tool for interactively exploring OpenType font features by enabling and disabling them in real time on uploaded fonts.",
+          "problem": "Existing font tools list OpenType features but don’t allow interactive testing of individual feature combinations, making it hard to understand their real effects on glyphs.",
+          "constraints": [
+            {
+              "constraint": "The tool needed to provide immediate visual feedback without complex rendering pipelines."
+            },
+            {
+              "constraint": "Font uploads had to be handled securely and cheaply using object storage."
+            },
+            {
+              "constraint": "The project was intentionally scoped to be small and built quickly without over-engineering."
+            }
+          ],
+          "approach": "I built a simple full-stack web app that uploads fonts to a Cloudflare R2 bucket and applies the font features dynamically to a text block using CSS OpenType and font loading web APIs.",
+          "result": "The final app allows per-feature toggling with instant visual feedback, making subtle font behaviors easy to inspect. It was implemented end-to-end in a few hours and serves as a focused, extensible utility.",
+          "code_url": "https://github.com/annie444/font-kit",
+          "live_url": "https://font-kit.com",
+          "project_status": "completed"
+        },
+        "taxonomies": {
+          "tag": [
+            "typography",
+            "web",
+            "cloudflare",
+            "full-stack"
+          ]
+        }
+      },
+      {
+        "id": "project-ask433",
+        "slug": "ask433",
+        "status": "published",
+        "data": {
+          "title": "ASK433",
+          "position": 40,
+          "description": "An embedded Rust driver for 433 MHz ASK/OOK RF modules designed to run without a heap or standard library.",
+          "problem": "Most low-cost 433 MHz RF modules lack robust, well-documented drivers—especially ones that work cleanly in \"no-std\" environments.",
+          "constraints": [
+            {
+              "constraint": "The driver has to operate on highly constrained MCUs."
+            },
+            {
+              "constraint": "It needed to be portable across microcontrollers using embedded-hal traits."
+            },
+            {
+              "constraint": "Timing and signal handling had to be precise despite limited or low quality hardware resources."
+            }
+          ],
+          "approach": "I implemented a fully \"no-std\" Rust driver using embedded-hal, focusing on deterministic timing, interrupt-safe state management, and clear abstractions suitable for constrained embedded systems.",
+          "result": "ASK433 provides a reliable, well-documented foundation for working with common 433 MHz ASK/OOK modules in Rust. The project is complete, usable today, and serves as a thorough demonstration of low-level embedded and systems programming.",
+          "code_url": "https://github.com/annie444/ask433",
+          "live_url": "https://docs.rs/ask433/latest/ask433/",
+          "project_status": "completed"
+        },
+        "taxonomies": {
+          "tag": [
+            "no-std",
+            "embedded",
+            "rf",
+            "rust"
+          ]
+        }
+      }
+    ]
   }
 }

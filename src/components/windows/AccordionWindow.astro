@@ -1,97 +1,27 @@
 ---
-/**
- * AccordionWindow - System 8.0 style window with accordion expand/collapse
- *
- * Uses native <details> element for zero-JS accordion behavior.
- * Click on the title bar to expand/collapse content.
- */
-import type { HTMLAttributes } from "astro/types";
-import Resize from "@components/icons/Resize.astro";
-import Minimize from "@components/icons/Minimize.astro";
-import Close from "@components/icons/Close.astro";
+/** A window that collapses to its title bar. Uses <details>, so it needs no script. */
+import TitleBar from "./TitleBar.astro";
 
-interface Props extends Omit<HTMLAttributes<"details">, "class" | "open"> {
+interface Props {
   title: string;
   open?: boolean;
   class?: string;
 }
 
-const { title, open = false, class: className, ...rest } = Astro.props as Props;
+const { title, open = false, class: className } = Astro.props;
 ---
 
 <details
   open={open}
   class:list={[
-    "window-item harsh-neutral-600 border-em mb-4 flex min-w-[320px] flex-col border-solid border-neutral-900 bg-neutral-50 dark:border-neutral-100 dark:bg-neutral-900",
+    "harsh-neutral-600 border-em border-ink bg-paper border-solid",
     className,
   ]}
-  {...rest}
 >
-  <!-- Title Bar (clickable summary) -->
-  <summary
-    class="window-title my-0.5 flex h-6 flex-none cursor-pointer list-none items-center bg-[linear-gradient(var(--color-foreground-dim)_50%,transparent_50%)] px-1 py-0.5"
-  >
-    <Close
-      aria-hidden="true"
-      size="22px"
-      class="relative ml-2 block fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-    />
-    <span
-      class="font-chi mx-auto my-1 cursor-default bg-neutral-50 px-2 py-0 text-center text-2xl/[1] font-bold dark:bg-neutral-900"
-    >
-      {title}
-    </span>
-    <div class="mr-3 flex flex-row items-center">
-      <Resize
-        aria-hidden="true"
-        size="22px"
-        class="relative block fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-      />
-      <Minimize
-        aria-hidden="true"
-        size="22px"
-        class="relative block fill-neutral-50 stroke-neutral-900 dark:fill-neutral-900 dark:stroke-neutral-100"
-      />
-    </div>
+  <summary class="cursor-pointer">
+    <TitleBar title={title} />
   </summary>
-
-  <!-- Divider -->
-  <div
-    class="border-t-rem flex flex-none flex-row justify-between border-solid border-neutral-900 text-base dark:border-neutral-100"
-  >
-  </div>
-
-  <!-- Content -->
-  <div class="window-content">
+  <div class="border-t-rem border-ink border-solid">
     <slot />
   </div>
 </details>
-
-<style is:global>
-  /* Hide default details marker */
-  summary::-webkit-details-marker,
-  summary::marker {
-    display: none;
-  }
-
-  /* Smooth content reveal */
-  .window-content {
-    animation: slideDown 0.2s ease-out;
-  }
-
-  .window-title {
-    background-size: 7% 16%;
-    background-clip: content-box;
-  }
-
-  @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

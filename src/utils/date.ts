@@ -1,45 +1,39 @@
-/**
- * Format a date range for display (e.g., "Jan 2020 - Present")
- */
-export function formatDateRange(startDate: string, endDate?: string): string {
-  const formatDate = (dateStr: string): string => {
-    const parts = dateStr.split("-");
-    if (parts.length < 2) return "Invalid Date";
-    const year = parseInt(parts[0], 10);
-    const month = parseInt(parts[1], 10);
-    if (isNaN(year) || isNaN(month) || month < 1 || month > 12) {
-      return "Invalid Date";
-    }
-    const date = new Date(year, month - 1);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      year: "numeric",
-    });
-  };
+// Job dates are stored as midnight UTC, so they are read in UTC. Local time
+// would show the first of a month as the month before.
+const MONTH_YEAR = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-  const start = formatDate(startDate);
-  const end = endDate ? formatDate(endDate) : "Present";
-  return `${start} - ${end}`;
+const FULL_DATE = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "America/Los_Angeles",
+});
+
+/** The day a post went live, in Annie's time zone: "Dec 4, 2023" */
+export function formatDate(date: Date): string {
+  return FULL_DATE.format(date);
 }
 
-/**
- * Calculate duration in years and months
- */
+/** "Jan 2020 - Present" */
+export function formatDateRange(startDate: string, endDate?: string): string {
+  const end = endDate ? MONTH_YEAR.format(new Date(endDate)) : "Present";
+  return `${MONTH_YEAR.format(new Date(startDate))} - ${end}`;
+}
+
+/** "2 yr 3 mo" */
 export function calculateDuration(startDate: string, endDate?: string): string {
   const start = new Date(startDate);
   const end = endDate ? new Date(endDate) : new Date();
+  const total =
+    (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (end.getUTCMonth() - start.getUTCMonth());
+  const years = Math.floor(total / 12);
+  const months = total % 12;
 
-  const months =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth());
-
-  const years = Math.floor(months / 12);
-  const remainingMonths = months % 12;
-
-  if (years === 0) {
-    return `${remainingMonths} mo`;
-  } else if (remainingMonths === 0) {
-    return `${years} yr`;
-  }
-  return `${years} yr ${remainingMonths} mo`;
+  if (years === 0) return `${months} mo`;
+  return months === 0 ? `${years} yr` : `${years} yr ${months} mo`;
 }

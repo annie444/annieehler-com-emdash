@@ -1,0 +1,110 @@
+---
+import {
+  decodeSlug,
+  extractPlainText,
+  getEmDashEntry,
+  getSeoMeta,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Window from "@components/windows/Window.astro";
+import Base from "@layouts/Base.astro";
+import { formatDate } from "@utils/date";
+import { absoluteImageUrl } from "@utils/media";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!post) return Astro.rewrite("/404");
+
+const { title, excerpt, content, featured_image: cover, publishedAt } =
+  post.data;
+const tags = post.data.terms?.tag ?? [];
+const words = extractPlainText(content).split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 200));
+
+const seo = getSeoMeta(post, {
+  siteUrl: Astro.url.origin,
+  path: `/blog/${slug}`,
+  defaultDescription: excerpt,
+  defaultOgImage: cover
+    ? absoluteImageUrl(cover, Astro.url.origin)
+    : undefined,
+});
+---
+
+<Base
+  title={seo.title}
+  pageTitle={seo.ogTitle}
+  description={seo.description}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  type="article"
+  content={{ collection: "posts", id: post.data.id, slug: post.id }}
+>
+  <article class="mx-auto max-w-4xl py-10 md:py-14">
+    <Window title={title} variant="editor">
+      <div class="font-suse p-6 text-lg md:p-10">
+        <header class="border-grey-dark mb-8 space-y-4 border-b pb-6">
+          <h1
+            class="font-chi text-3xl leading-tight font-bold md:text-4xl"
+            {...post.edit.title}
+          >
+            {title}
+          </h1>
+          {excerpt && <p {...post.edit.excerpt}>{excerpt}</p>}
+          <p class="text-muted flex flex-wrap gap-x-4 text-sm">
+            {
+              publishedAt && (
+                <time datetime={publishedAt.toISOString()}>
+                  {formatDate(publishedAt)}
+                </time>
+              )
+            }
+            <span>{minutes} min read</span>
+          </p>
+          {
+            tags.length > 0 && (
+              <ul class="flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <li>
+                    <a
+                      href={`/blog?tag=${encodeURIComponent(tag.slug)}`}
+                      class="border-ink bg-bar hover:bg-grey-dark block border-2 px-2 text-sm"
+                    >
+                      {tag.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </header>
+
+        {
+          cover && (
+            <div class="mb-8" {...post.edit.featured_image}>
+              <Image
+                image={cover}
+                priority
+                class="border-ink h-auto w-full border-2"
+              />
+            </div>
+          )
+        }
+
+        <div class="post-content" {...post.edit.content}>
+          <PortableText value={content ?? []} />
+        </div>
+      </div>
+
+      <Fragment slot="footer">
+        <span>{words} {words === 1 ? "word" : "words"}</span>
+        <a href="/blog" class="hover:text-link underline">← Back to posts</a>
+      </Fragment>
+    </Window>
+  </article>
+</Base>

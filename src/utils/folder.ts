@@ -26,29 +26,13 @@ export interface AllPoints {
   sideBottom: NodeListOf<SVGRectElement>;
 }
 
-export function attachExperienceFolderAnimations() {
-  // See @components/experience/ExperienceSection.astro
-  const exprSection = document.getElementById("work-experience");
-  if (!exprSection) return;
+/** Animate a row's folder icon until it matches whether the row is open. */
+export function animateChildFolder(el: HTMLDetailsElement) {
+  const folder = el.querySelector<SVGSVGElement>("svg.anim-folder");
+  if (!folder || folder.dataset.busy) return;
+  if ((folder.dataset.state === "open") === el.open) return;
+  folder.dataset.busy = "true";
 
-  const experiencesData = exprSection.dataset.experiences;
-  if (!experiencesData) return;
-
-  const exprIds = experiencesData.split(",");
-
-  for (const id of exprIds) {
-    const el = document.getElementById(id) as HTMLDetailsElement | null;
-    if (!el) continue;
-
-    el.addEventListener("toggle", (e) => {
-      const target = e.target as HTMLElement;
-      animateChildFolder(target);
-    });
-  }
-}
-
-export function animateChildFolder(el: HTMLElement) {
-  const folder = el.querySelector("svg.anim-folder") as SVGSVGElement;
   const top = folder.querySelectorAll(
     "rect.anim-folder-top",
   ) as NodeListOf<SVGRectElement>;
@@ -98,6 +82,9 @@ export function animateChildFolder(el: HTMLElement) {
     if (to === 3) {
       folder.dataset.state = startingState === State.Open ? "closed" : "open";
       folder.dataset.anim = "0";
+      delete folder.dataset.busy;
+      // The row may have been toggled again while the icon was moving.
+      animateChildFolder(el);
     } else {
       folder.dataset.anim = String(to);
       startTime = timestamp;

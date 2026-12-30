@@ -1,22 +1,22 @@
 ---
+/** One skill group: a label and its badges. Sits in the hero's two-column skills grid. */
 import type { BlockComponentProps } from "emdash/ui";
+import type { PageSkillsBlock } from "../../../emdash-env";
 
-import type { PageLayoutBlock } from "../../../emdash-env";
+type Props = BlockComponentProps<PageSkillsBlock>;
 
-type SkillsBlock = Extract<PageLayoutBlock, { _type: "portfolio_skills" }>;
-type Props = BlockComponentProps<SkillsBlock>;
-
-const { value } = Astro.props as Props;       
-
-const category = value.category.trim();
-const skills = value.skills ?? [];
+const { value } = Astro.props;
 ---
 
-<h3 class="font-chi text-foreground-dim text-lg font-semibold tracking-wide">{category}</h3>
-<div class="flex flex-wrap gap-2">
-  {skills.map(({ skill }) => (
-    <div class="inline-flex items-center gap-2 px-2 py-1 border-2 border-solid border-neutral-900 bg-neutral-100 dark:border-neutral-100 dark:bg-neutral-900 text-base font-medium font-chi">
-      {skill}
-    </div>
-  ))}
-</div>
+<h2 class="font-chi text-foreground-dim text-lg font-semibold tracking-wide">
+  {value.category}
+</h2>
+<ul class="flex flex-wrap gap-2 max-sm:mb-2">
+  {
+    value.skills?.map(({ skill }) => (
+      <li class="border-ink bg-bar font-chi border-2 border-solid px-2 py-1 text-base font-medium">
+        {skill}
+      </li>
+    ))
+  }
+</ul>

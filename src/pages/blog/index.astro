@@ -1,0 +1,148 @@
+---
+import { getEmDashCollection } from "emdash";
+import Document from "@components/icons/pixel/Document.astro";
+import Search from "@components/icons/pixel/Search.astro";
+import Window from "@components/windows/Window.astro";
+import Base from "@layouts/Base.astro";
+import { formatDate } from "@utils/date";
+
+const {
+  entries: posts,
+  error,
+  cacheHint,
+} = await getEmDashCollection("posts", { orderBy: { published_at: "desc" } });
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const query = Astro.url.searchParams.get("q")?.trim() ?? "";
+const activeTag = Astro.url.searchParams.get("tag") ?? "";
+
+// ponytail: filters every post in memory by title, excerpt and tag; switch to
+// EmDash's search() and paging when there are hundreds
+const needle = query.toLowerCase();
+const tagsOf = (post: (typeof posts)[number]) => post.data.terms?.tag ?? [];
+const shown = posts.filter(
+  (post) =>
+    (!activeTag || tagsOf(post).some((tag) => tag.slug === activeTag)) &&
+    [
+      post.data.title,
+      post.data.excerpt ?? "",
+      ...tagsOf(post).map((tag) => tag.label),
+    ].some((text) => text.toLowerCase().includes(needle)),
+);
+const tags = [
+  ...new Map(posts.flatMap(tagsOf).map((tag) => [tag.slug, tag.label])),
+].sort(([, a], [, b]) => a.localeCompare(b));
+
+/** The current search with another tag, or without one. */
+function tagUrl(tag: string): string {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (tag) params.set("tag", tag);
+  return params.size > 0 ? `/blog?${params}` : "/blog";
+}
+---
+
+<Base
+  title="Blog"
+  description="Technical essays, design write-ups, postmortems, and careful rants about systems and tradeoffs."
+>
+  <div class="py-10 md:py-14">
+    <h1 class="font-chi mb-4 text-3xl font-bold">Blog & Notes</h1>
+    <p class="text-foreground-dim mb-8 max-w-2xl text-lg">
+      Technical essays, design write-ups, postmortems, and careful rants about
+      systems and tradeoffs. Thinking in public.
+    </p>
+
+    <Window title="Posts" variant="finder">
+      <div
+        slot="toolbar"
+        class="font-chi flex flex-wrap items-center gap-x-6 gap-y-2 py-1"
+      >
+        <span class="text-muted" aria-hidden="true">~/blog</span>
+        <form
+          action="/blog"
+          role="search"
+          class="border-ink bg-paper focus-within:outline-link flex items-center border-2 focus-within:outline-2"
+        >
+          <input
+            type="search"
+            name="q"
+            value={query}
+            placeholder="Search posts"
+            aria-label="Search posts"
+            class="w-44 px-2 py-0.5 outline-none"
+          />
+          {activeTag && <input type="hidden" name="tag" value={activeTag} />}
+          <button
+            type="submit"
+            aria-label="Search"
+            class="hover:bg-grey-dark cursor-pointer px-2 py-1"
+          >
+            <Search size={16} class="fill-foreground" aria-hidden="true" />
+          </button>
+        </form>
+        {
+          tags.length > 0 && (
+            <nav class="flex flex-wrap gap-1" aria-label="Filter by tag">
+              {[["", "All"], ...tags].map(([slug, label]) => (
+                <a
+                  href={tagUrl(slug)}
+                  aria-current={slug === activeTag ? "true" : undefined}
+                  class="border-ink hover:bg-grey-dark aria-[current]:bg-ink aria-[current]:text-paper border px-2 text-sm"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )
+        }
+      </div>
+
+      {
+        shown.length > 0 ? (
+          <ul class="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2 p-4">
+            {shown.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.id}`}
+                  title={post.data.excerpt}
+                  class="hover:bg-row-hover flex h-full flex-col items-center gap-2 p-3 text-center"
+                >
+                  <Document size={64} aria-hidden="true" />
+                  <span class="font-chi line-clamp-3 leading-tight font-medium">
+                    {post.data.title}
+                  </span>
+                  {post.data.publishedAt && (
+                    <time
+                      datetime={post.data.publishedAt.toISOString()}
+                      class="text-muted text-xs"
+                    >
+                      {formatDate(post.data.publishedAt)}
+                    </time>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="font-chi text-foreground-dim p-10 text-center">
+            {posts.length === 0 ? (
+              <p>No posts yet. Check back soon!</p>
+            ) : (
+              <p>
+                No posts match.{" "}
+                <a href="/blog" class="text-link underline">
+                  Show all posts
+                </a>
+              </p>
+            )}
+          </div>
+        )
+      }
+    </Window>
+    <p class="text-foreground-dim mt-4 text-center text-sm">
+      {`${shown.length} ${shown.length === 1 ? "post" : "posts"}`}
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,112 @@
+---
+/** One job: a Finder list row that expands to show its details. */
+import type { ContentEntry } from "emdash";
+import AnimatedFolder from "@components/icons/pixel/AnimatedFolder.astro";
+import { calculateDuration, formatDateRange } from "@utils/date";
+import type { Experience } from "../../emdash-env";
+
+interface Props {
+  job: ContentEntry<Experience>;
+  open?: boolean;
+}
+
+const { job, open = false } = Astro.props;
+const { data, edit } = job;
+const tags = data.terms?.tag ?? [];
+---
+
+<details
+  open={open}
+  class="job-row bg-grey-light even:bg-grey-medium border-grey-dark border-b border-solid last:border-b-0"
+>
+  <summary
+    class="hover:bg-row-hover grid cursor-pointer grid-cols-[26px_1fr] items-center gap-x-3 px-3 py-2 transition-colors md:grid-cols-[26px_3fr_4fr_2fr]"
+  >
+    <AnimatedFolder
+      size={20}
+      open={open}
+      class="fill-foreground"
+      aria-hidden="true"
+    />
+    <span class="font-chi font-bold">
+      <span {...edit.company}>{data.company}</span>
+      {
+        !data.end_date && (
+          <span class="bg-ok text-on-ok ml-1 inline-block rounded px-1 py-0.5 text-sm font-medium">
+            Current
+          </span>
+        )
+      }
+    </span>
+    <span class="max-md:col-start-2" {...edit.role}>{data.role}</span>
+    <span
+      class="font-chi text-foreground-dim text-sm max-md:col-start-2 md:text-right"
+    >
+      {formatDateRange(data.start_date, data.end_date)}
+    </span>
+  </summary>
+
+  <div
+    class="border-grey-dark bg-paper space-y-3 border-t border-solid px-4 py-4 md:pr-8 md:pl-13"
+  >
+    <div class="text-foreground-dim flex flex-wrap justify-between gap-x-4">
+      <p class="text-sm">
+        {
+          [
+            data.location,
+            calculateDuration(data.start_date, data.end_date),
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        }
+      </p>
+      {
+        data.link && (
+          <a
+            href={data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-chi hover:text-link underline"
+          >
+            Visit Site
+            <span class="sr-only">: {data.company}</span>
+          </a>
+        )
+      }
+    </div>
+
+    <p {...edit.description}>{data.description}</p>
+
+    {
+      data.highlights && data.highlights.length > 0 && (
+        <ul class="list-disc space-y-1 pl-5" {...edit.highlights}>
+          {data.highlights.map(({ highlight }) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      tags.length > 0 && (
+        <ul class="flex flex-wrap gap-1">
+          {tags.map((tag) => (
+            <li class="border-grey-dark bg-grey-medium border border-solid px-1.5 py-0.5 text-sm">
+              {tag.label}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</details>
+
+<script>
+  import { animateChildFolder } from "@utils/folder";
+
+  document
+    .querySelectorAll<HTMLDetailsElement>("details.job-row")
+    .forEach((row) => {
+      row.addEventListener("toggle", () => animateChildFolder(row));
+    });
+</script>

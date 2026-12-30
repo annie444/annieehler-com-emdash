@@ -1,91 +1,172 @@
 ---
 import {
-	getEditMeta,
-	getEmDashEntry,
-	getSeoMeta,
-	getSiteSettings,
+  getEmDashCollection,
+  getEmDashEntry,
+  getSeoMeta,
+  getSiteSettings,
 } from "emdash";
-import { PortableText } from "emdash/ui";
-import Base from "../layouts/Base.astro";
-import PageLayoutBlocks from "../components/PageLayoutBlocks.astro";
-import { layoutDescription, startsWithHeading } from "@utils/page";
-import { getSelectedWork } from "@utils/selected-work";
+import { Blocks, defineBlockComponents } from "emdash/ui";
+import Skills from "@components/blocks/Skills.astro";
+import Window from "@components/blocks/Window.astro";
+import Experience from "@components/Experience.astro";
+import Project from "@components/Project.astro";
+import Socials from "@components/Socials.astro";
+import Button from "@components/ui/Button.astro";
+import Dialog from "@components/ui/Dialog.astro";
+import AccordionWindow from "@components/windows/AccordionWindow.astro";
+import Base from "@layouts/Base.astro";
+import type { PageCtaBlock, PageSkillsBlock } from "../../emdash-env";
 
-const [settings, homeResult, projectsResult] = await Promise.all([
-	getSiteSettings(),
-	getEmDashEntry("pages", "home"),
-	getSelectedWork(),
+const [settings, homeResult, jobsResult, projectsResult] = await Promise.all([
+  getSiteSettings(),
+  getEmDashEntry("pages", "home"),
+  getEmDashCollection("experience", { orderBy: { start_date: "desc" } }),
+  getEmDashCollection("projects", { orderBy: { position: "asc" } }),
 ]);
-if (homeResult.error) throw homeResult.error;
-if (projectsResult.error) throw projectsResult.error;
-const home = homeResult.entry;
-if (Astro.cache?.enabled) {
-	Astro.cache.set(homeResult.cacheHint);
-	Astro.cache.set(projectsResult.cacheHint);
+for (const result of [homeResult, jobsResult, projectsResult]) {
+  if (result.error) throw result.error;
+  if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 }
+const home = homeResult.entry;
+const jobs = jobsResult.entries;
+const projects = projectsResult.entries;
 
-const siteTitle = settings?.title || "Studio";
+const siteTitle = settings?.title || "Annie Ehler";
+const seo =
+  home &&
+  getSeoMeta(home, {
+    siteUrl: Astro.url.origin,
+    path: "/",
+    defaultTitle: siteTitle,
+    defaultDescription: settings?.tagline,
+  });
 
-const seo = home
-	? getSeoMeta(home, {
-			siteUrl: Astro.url.origin,
-			path: "/",
-			defaultTitle: siteTitle,
-			defaultDescription:
-				layoutDescription(home.data.layout) ?? settings?.tagline,
-		})
-	: null;
+const resume = home?.data.resume;
+const resumeKey = resume?.meta?.storageKey;
+const resumeUrl =
+  typeof resumeKey === "string"
+    ? Astro.locals.emdash?.getPublicMediaUrl?.(resumeKey)
+    : (resume?.src ?? resume?.url);
 
-const layout = home?.data.layout ?? [];
-const content = home?.data.content;
-// In edit mode an empty body carries edit metadata; render it so the
-// inline editor has somewhere to start.
-const showContent = Boolean(
-	content && (content.length > 0 || getEditMeta(content)),
+const aboutBlocks = defineBlockComponents<PageCtaBlock>({
+  portfolio_window: Window,
+});
+const skillBlocks = defineBlockComponents<PageSkillsBlock>({
+  portfolio_skills: Skills,
+});
+
+// Two independent columns, so collapsing a window never moves the other column.
+// On small screens the columns dissolve and `order` restores the real order.
+// ponytail: deals cards out alternately; balance by height if columns get lopsided
+const columns = [0, 1].map((column) =>
+  projects
+    .map((project, position) => ({ project, position }))
+    .filter(({ position }) => position % 2 === column),
 );
+const jobGrid = "grid grid-cols-[26px_3fr_4fr_2fr] gap-x-3 px-3 py-1.5";
 ---
 
 <Base
-	title={seo?.title}
-	pageTitle={seo?.ogTitle}
-	description={seo?.description}
-	image={seo?.ogImage}
-	canonical={seo?.canonical}
-	robots={seo?.robots}
-	content={home
-		? { collection: "pages", id: home.data.id, slug: home.id }
-		: undefined}
+  title={seo?.title}
+  description={seo?.description}
+  image={seo?.ogImage}
+  canonical={seo?.canonical}
+  robots={seo?.robots}
+  content={home
+    ? { collection: "pages", id: home.data.id, slug: home.id }
+    : undefined}
 >
-	
-	{!startsWithHeading(layout) && <h1 class="sr-only">{siteTitle}</h1>}
-	<div class="home-layout" {...home?.edit.layout}>
-		<PageLayoutBlocks value={layout} />
-	</div>
-	{
-		showContent && (
-			<div class="frame prose prose-hang home-body" {...home?.edit.content}>
-				<PortableText value={content} />
-			</div>
-		)
-	}
+  <section class="py-10 md:py-14">
+    <div class="mx-auto mb-10 max-w-3xl text-center">
+      <h1 class="font-chi mb-3 text-4xl font-bold md:text-5xl">{siteTitle}</h1>
+      <p class="text-foreground-dim text-xl text-balance">
+        {settings?.tagline}
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
+      <div class="grid min-w-0 gap-6" {...home?.edit.cta}>
+        <Blocks value={home?.data.cta} components={aboutBlocks} />
+      </div>
+
+      <div class="grid min-w-0 content-start gap-6">
+        <Dialog class="p-4">
+          <div
+            class="grid gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr] sm:gap-y-4"
+            {...home?.edit.skills}
+          >
+            <Blocks value={home?.data.skills} components={skillBlocks} />
+          </div>
+        </Dialog>
+
+        <Dialog class="p-4">
+          <h2 class="font-chi mb-3 text-lg font-bold">Connect</h2>
+          <div class="flex flex-wrap gap-3">
+            {
+              resumeUrl && (
+                <Button href={resumeUrl} download {...home?.edit.resume}>
+                  Download Resume
+                </Button>
+              )
+            }
+            <Button href="/blog">Blog</Button>
+            <Button href="#projects">Projects</Button>
+            <Socials />
+          </div>
+        </Dialog>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="scroll-mt-14 py-8">
+    <h2 class="font-chi mb-6 text-3xl font-bold">Experience</h2>
+    <AccordionWindow title="Work History" open>
+      <div
+        class:list={[
+          jobGrid,
+          "font-chi border-grey-dark bg-bar text-foreground-dim border-b border-solid text-sm font-semibold tracking-wide uppercase max-md:hidden",
+        ]}
+        aria-hidden="true"
+      >
+        <span class="col-start-2">Company</span>
+        <span>Role</span>
+        <span class="text-right">Dates</span>
+      </div>
+      <div>
+        {jobs.map((job, index) => <Experience job={job} open={index === 0} />)}
+        {
+          jobs.length === 0 && (
+            <p class="font-chi text-foreground-dim p-8 text-center">
+              No experience items to display
+            </p>
+          )
+        }
+      </div>
+      <div
+        class="font-chi border-grey-dark bg-bar text-foreground-dim flex justify-between border-t border-solid px-3 py-1.5 text-sm"
+      >
+        <span>{jobs.length} {jobs.length === 1 ? "item" : "items"}</span>
+        <span aria-hidden="true">~/experience</span>
+      </div>
+    </AccordionWindow>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section id="projects" class="scroll-mt-14 py-8">
+        <h2 class="font-chi mb-6 text-3xl font-bold">Projects</h2>
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          {columns.map((column) => (
+            <div class="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-8">
+              {column.map(({ project, position }) => (
+                <div style={`order: ${position}`}>
+                  <Project project={project} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </Base>
-
-<style>
-	/* Blocks don't space themselves, so sections sit the same way in any order */
-	.home-layout > :global(*) {
-		margin-block-start: var(--section-gap);
-	}
-
-	.home-body {
-		--prose-media-column: 1 / -1;
-		margin-block-start: var(--section-gap);
-	}
-
-	.home-layout > :global(:first-child) {
-		margin-block-start: clamp(
-			var(--spacing-2xl),
-			1rem + 6vw,
-			var(--spacing-5xl)
-		);
-	}
-</style>

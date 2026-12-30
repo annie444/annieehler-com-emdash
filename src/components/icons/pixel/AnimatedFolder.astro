@@ -13,7 +13,7 @@ import {
 
 type Props = SvgProps & { open: boolean };
 
-const { open, ...rest } = Astro.props as Props;
+const { open, class: className, ...rest } = Astro.props as Props;
 
 const ptState: State = open ? State.Open : State.Closed;
 
@@ -58,7 +58,7 @@ const sideBottomPoints = (side: Side): Point[] =>
   {...rest}
   data-state={open ? "open" : "closed"}
   data-anim="0"
-  class="anim-folder"
+  class:list={["anim-folder", className]}
 >
   <rect width="1" height="1" x="1" y="4"></rect>
   <rect width="1" height="1" x="13" y="4"></rect>
@@ -124,84 +124,77 @@ const sideBottomPoints = (side: Side): Point[] =>
   <rect width="1" height="1" x="11" y="2"></rect>
   <rect width="1" height="1" x="12" y="3"></rect>
   {
-    topPoints.map((pt, i) => (
+    topPoints.map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-top"
-        id={`folder-top-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideTopPoints(Side.Right).map((pt, i) => (
+    sideTopPoints(Side.Right).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-top"
-        id={`folder-right-top-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideMiddlePoints(Side.Right).map((pt, i) => (
+    sideMiddlePoints(Side.Right).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-middle"
-        id={`folder-right-middle-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideBottomPoints(Side.Right).map((pt, i) => (
+    sideBottomPoints(Side.Right).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-bottom"
-        id={`folder-right-bottom-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideTopPoints(Side.Left).map((pt, i) => (
+    sideTopPoints(Side.Left).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-top"
-        id={`folder-left-top-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideMiddlePoints(Side.Left).map((pt, i) => (
+    sideMiddlePoints(Side.Left).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-middle"
-        id={`folder-left-middle-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />
     ))
   }
   {
-    sideBottomPoints(Side.Left).map((pt, i) => (
+    sideBottomPoints(Side.Left).map((pt) => (
       <rect
         width="1"
         height="1"
         class="anim-folder-side-bottom"
-        id={`folder-left-bottom-${i + 1}`}
         x={pt.x}
         y={pt.y}
       />

@@ -1,47 +1,14 @@
 ---
-/**
- * TextEditorWindow Component - SimpleText/TeachText Style
- *
- * A specialized window component that mimics the Mac OS System 8.0 text editors.
- * Features a decorative menu bar, scrollable content area, and status footer.
- */
+/** Plain text in a SimpleText-style editor window. */
 import type { BlockComponentProps } from "emdash/ui";
-
-import type { PageLayoutBlock } from "../../../emdash-env";
 import Window from "@components/windows/Window.astro";
+import type { PageCtaBlock } from "../../../emdash-env";
 
-type ProjectBlock = Extract<PageLayoutBlock, { _type: "portfolio_window" }>;
-type Props = BlockComponentProps<ProjectBlock>;
+type Props = BlockComponentProps<PageCtaBlock>;
 
-const { value } = Astro.props as Props;       
-
-const title = value.title?.trim();
-const body = value.body?.trim();
+const { value } = Astro.props;
 ---
 
-<Window title={title} variant="editor" class="mb-4 max-w-3xl md:mb-6 lg:mb-8">
-  <!-- Menu bar slot content (decorative) -->
-  <Fragment slot="menubar">
-    <div class="font-chi flex gap-4 text-sm">
-      <span
-        class="cursor-default px-1 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-        >File</span
-      >
-      <span
-        class="cursor-default px-1 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-        >Edit</span
-      >
-      <span
-        class="cursor-default px-1 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-        >Format</span
-      >
-    </div>
-  </Fragment>
-
-  <!-- Content area with window-pane styling -->
-  <div class="max-h-dvh min-h-50">
-    <p
-      class="font-suse text-foreground p-6 text-lg whitespace-pre-wrap md:p-8"
-    >{body}</p>
-  </div>
+<Window title={value.title} variant="editor">
+  <p class="font-suse p-6 text-lg whitespace-pre-wrap md:p-8">{value.body.trim()}</p>
 </Window>

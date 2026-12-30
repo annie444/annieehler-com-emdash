@@ -1,0 +1,143 @@
+---
+/** One project in its own collapsible window. */
+import type { ContentEntry } from "emdash";
+import { Image } from "emdash/ui";
+import Arrow from "@components/icons/pixel/Arrow.astro";
+import Github from "@components/icons/pixel/Github.astro";
+import AccordionWindow from "@components/windows/AccordionWindow.astro";
+import type { Project } from "../../emdash-env";
+
+interface Props {
+  project: ContentEntry<Project>;
+}
+
+const { data, edit } = Astro.props.project;
+const constraints = data.constraints ?? [];
+const screenshots = data.screenshots ?? [];
+const tags = data.terms?.tag ?? [];
+
+const STATUS = {
+  completed: { label: "Completed", class: "bg-ok text-on-ok" },
+  "in-progress": { label: "In Progress", class: "bg-warn text-on-warn" },
+  archived: { label: "Archived", class: "bg-grey-medium text-foreground-dim" },
+};
+const status = data.project_status && STATUS[data.project_status];
+
+const heading =
+  "font-chi text-muted mb-1 text-sm font-bold tracking-wide uppercase";
+const button =
+  "border-ink inline-flex items-center gap-2 border-2 border-solid px-3 py-1.5 text-sm font-medium transition-colors";
+---
+
+<AccordionWindow title={data.title} open>
+  <div class="space-y-4 p-4">
+    <p class="text-foreground-dim" {...edit.description}>{data.description}</p>
+
+    {
+      screenshots.map(({ image }) => (
+        <Image image={image} class="border-ink h-auto w-full border-2" />
+      ))
+    }
+
+    {
+      data.problem && (
+        <div>
+          <h3 class={heading}>Problem</h3>
+          <p class="text-sm" {...edit.problem}>
+            {data.problem}
+          </p>
+        </div>
+      )
+    }
+    {
+      constraints.length > 0 && (
+        <div>
+          <h3 class={heading}>Constraints</h3>
+          <ul
+            class="list-disc space-y-1 pl-5 text-sm"
+            {...edit.constraints}
+          >
+            {constraints.map(({ constraint }) => (
+              <li>{constraint}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {
+      data.approach && (
+        <div>
+          <h3 class={heading}>Approach</h3>
+          <p class="text-sm" {...edit.approach}>
+            {data.approach}
+          </p>
+        </div>
+      )
+    }
+    {
+      data.result && (
+        <div>
+          <h3 class={heading}>Result</h3>
+          <p class="text-sm" {...edit.result}>
+            {data.result}
+          </p>
+        </div>
+      )
+    }
+
+    <div class="flex flex-wrap items-center gap-2">
+      {
+        data.code_url && (
+          <a
+            href={data.code_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[button, "bg-grey-medium hover:bg-grey-dark"]}
+          >
+            <Github size={16} class="fill-current" aria-hidden="true" />
+            View Code
+            <span class="sr-only">for {data.title}</span>
+          </a>
+        )
+      }
+      {
+        data.live_url && (
+          <a
+            href={data.live_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[button, "bg-accent hover:bg-accent-hover"]}
+          >
+            <Arrow size={16} class="fill-current" aria-hidden="true" />
+            View Live
+            <span class="sr-only">: {data.title}</span>
+          </a>
+        )
+      }
+      {
+        status && (
+          <span
+            class:list={[
+              "ml-auto rounded px-2 py-0.5 text-sm font-medium",
+              status.class,
+            ]}
+          >
+            {status.label}
+          </span>
+        )
+      }
+    </div>
+
+    {
+      tags.length > 0 && (
+        <ul class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li class="border-ink bg-bar border-2 border-solid px-2 py-0.5 text-sm">
+              {tag.label}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</AccordionWindow>

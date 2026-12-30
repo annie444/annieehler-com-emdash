@@ -4,27 +4,29 @@ import { getEmDashCollection, getSiteSettings } from "emdash";
 export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site ?? url.origin;
 	const settings = await getSiteSettings();
-	const siteTitle = settings?.title || "Studio";
+	const siteTitle = settings?.title || "Annie Ehler";
 	const siteDescription = settings?.tagline || siteTitle;
 
-	const { entries: projects } = await getEmDashCollection("projects", {
+	const { entries: posts, error } = await getEmDashCollection("posts", {
 		orderBy: { published_at: "desc" },
 		limit: 20,
 	});
 
-	const items = projects
-		.map((project) => {
-			if (!project.data.publishedAt) return null;
-			const pubDate = project.data.publishedAt.toUTCString();
+	if (error) throw error;
 
-			const projectUrl = new URL(`/work/${project.id}`, siteUrl).href;
-			const title = escapeXml(project.data.title || "Untitled");
-			const description = escapeXml(project.data.summary || "");
+	const items = posts
+		.map((post) => {
+			if (!post.data.publishedAt) return null;
+			const pubDate = post.data.publishedAt.toUTCString();
+
+			const postUrl = new URL(`/blog/${post.id}`, siteUrl).href;
+			const title = escapeXml(post.data.title || "Untitled");
+			const description = escapeXml(post.data.excerpt || "");
 
 			return `    <item>
       <title>${title}</title>
-      <link>${projectUrl}</link>
-      <guid isPermaLink="true">${projectUrl}</guid>
+      <link>${postUrl}</link>
+      <guid isPermaLink="true">${postUrl}</guid>
       <pubDate>${pubDate}</pubDate>
       <description>${description}</description>
     </item>`;

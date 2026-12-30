@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+/*
+  Light/dark: every colour is defined once with light-dark(). With no class on
+  <html>, color-scheme follows the OS; the footer switcher pins it with .light
+  or .dark. Use these tokens in components instead of Tailwind's dark: variant.
+*/
+:root {
+  color-scheme: light dark;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
 
 @theme inline {
   --font-chi: var(--font-chi-astro);
@@ -12,12 +27,10 @@
   --font-playwrite: var(--font-playwrite-astro);
   --font-suse: var(--font-suse-astro);
   --font-tektur: var(--font-tektur-astro);
+  --font-pixel: var(--font-jetbrains-astro);
 }
 
 @theme {
-  --font-pixel:
-    "JetBrains Mono", "Pixelify Sans", "ChiKareGo2", var(--font-mono);
-
   /* Grapefruit Pink */
   --color-pink-50: oklch(94.46% 0.026 14.74);
   --color-pink-100: oklch(89.23% 0.053 16.76);
@@ -95,11 +108,45 @@
   --color-neutral-800: oklch(32.11% 0 0); /* graphite */
   --color-neutral-900: oklch(21.78% 0 0);
   --color-neutral-950: oklch(18.22% 0 0);
+
+  /* Page */
+  --color-background: light-dark(var(--color-pink-50), var(--color-neutral-900));
+  --color-foreground: light-dark(var(--color-neutral-900), var(--color-neutral-50));
+  --color-foreground-dim: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+  --color-muted: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+  --color-link: light-dark(var(--color-blue-700), var(--color-blue-300));
+
+  /* Dialogs, rows and buttons */
+  --color-grey-light: light-dark(var(--color-neutral-50), var(--color-neutral-800));
+  --color-grey-medium: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+  --color-grey-dark: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+  --color-row-hover: light-dark(var(--color-blue-100), var(--color-blue-800));
+
+  /* Window chrome */
+  --color-ink: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+  --color-paper: light-dark(var(--color-neutral-50), var(--color-neutral-900));
+  --color-bar: light-dark(var(--color-neutral-100), var(--color-neutral-800));
+  --color-stripe: light-dark(var(--color-neutral-900), var(--color-neutral-500));
+
+  /* Accents and status badges */
+  --color-accent: light-dark(var(--color-blue-200), var(--color-blue-700));
+  --color-accent-hover: light-dark(var(--color-blue-300), var(--color-blue-600));
+  --color-ok: light-dark(var(--color-green-200), var(--color-green-800));
+  --color-on-ok: light-dark(var(--color-green-800), var(--color-green-200));
+  --color-warn: light-dark(var(--color-yellow-200), var(--color-yellow-800));
+  --color-on-warn: light-dark(var(--color-yellow-800), var(--color-yellow-200));
 }
 
 @layer base {
-  * {
-    @apply box-border;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
   }
 }
 
@@ -154,17 +201,78 @@
 }
 
 @layer components {
-  .window-pane {
-    overflow-y: scroll;
-    height: 100%;
-    padding: 1rem 2rem;
-    font-size: 18px;
-    letter-spacing: -0.025em;
-    /*margin-bottom: 1rem;*/
+  /* Rich text from the editor: blog posts and the Contact page */
+  .post-content {
+    @apply leading-relaxed;
+
+    > * + * {
+      @apply mt-4;
+    }
+
+    h2,
+    h3,
+    h4 {
+      @apply font-chi mt-8 text-xl font-bold;
+    }
+
+    h2 {
+      @apply text-2xl;
+    }
+
+    ul,
+    ol {
+      @apply list-disc space-y-2 pl-6;
+    }
+
+    ol {
+      @apply list-decimal;
+    }
+
+    a {
+      @apply text-link underline hover:no-underline;
+    }
+
+    code {
+      @apply font-jetbrains bg-grey-medium px-1 py-0.5 text-[0.9em];
+    }
+
+    pre {
+      @apply font-jetbrains border-grey-dark bg-bar overflow-x-auto border p-4 text-base;
+    }
+
+    pre code {
+      @apply bg-transparent p-0;
+    }
+
+    blockquote {
+      @apply border-grey-dark text-foreground-dim border-l-4 pl-4 italic;
+    }
+
+    img {
+      @apply border-grey-dark h-auto max-w-full border;
+    }
+
+    hr {
+      @apply border-grey-dark my-8;
+    }
+  }
+
+  summary {
+    @apply list-none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   .window-title {
     background-size: 7% 16%;
     background-clip: content-box;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
