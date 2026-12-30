@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1 - 2026-12-29
+- Scrollbars show one whole arrow at each end instead of one and a half.
+
 ## 0.1.0 - 2026-12-29
 - Home page rebuilt: about window beside skills and links, a Work History window, and a two-column project mosaic.
 - Added the blog, with search, tag filters and an RSS feed.

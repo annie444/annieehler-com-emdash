@@ -56,7 +56,7 @@ const seo = getSeoMeta(post, {
             {title}
           </h1>
           {excerpt && <p {...post.edit.excerpt}>{excerpt}</p>}
-          <p class="text-muted flex flex-wrap gap-x-4 text-sm">
+          <p class="text-muted flex flex-wrap gap-x-4">
             {
               publishedAt && (
                 <time datetime={publishedAt.toISOString()}>
@@ -73,7 +73,7 @@ const seo = getSeoMeta(post, {
                   <li>
                     <a
                       href={`/blog?tag=${encodeURIComponent(tag.slug)}`}
-                      class="border-ink bg-bar hover:bg-grey-dark block border-2 px-2 text-sm"
+                      class="border-ink bg-bar hover:bg-grey-dark block border-2 px-2"
                     >
                       {tag.label}
                     </a>

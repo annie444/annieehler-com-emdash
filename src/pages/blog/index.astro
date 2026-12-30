@@ -89,7 +89,7 @@ function tagUrl(tag: string): string {
                 <a
                   href={tagUrl(slug)}
                   aria-current={slug === activeTag ? "true" : undefined}
-                  class="border-ink hover:bg-grey-dark aria-[current]:bg-ink aria-[current]:text-paper border px-2 text-sm"
+                  class="border-ink hover:bg-grey-dark aria-[current]:bg-ink aria-[current]:text-paper border px-2"
                 >
                   {label}
                 </a>
@@ -141,7 +141,7 @@ function tagUrl(tag: string): string {
         )
       }
     </Window>
-    <p class="text-foreground-dim mt-4 text-center text-sm">
+    <p class="text-foreground-dim mt-4 text-center">
       {`${shown.length} ${shown.length === 1 ? "post" : "posts"}`}
     </p>
   </div>

@@ -28,7 +28,7 @@ const bar = "border-t-rem border-ink bg-bar flex-none border-solid px-3 py-1";
   {
     variant === "editor" && (
       <div
-        class:list={[bar, "font-chi flex gap-6 text-sm select-none"]}
+        class:list={[bar, "font-chi flex gap-6 select-none"]}
         aria-hidden="true"
       >
         <span>File</span>
@@ -51,7 +51,7 @@ const bar = "border-t-rem border-ink bg-bar flex-none border-solid px-3 py-1";
 
   {
     variant === "editor" && (
-      <div class:list={[bar, "font-chi flex justify-between gap-4 text-sm"]}>
+      <div class:list={[bar, "font-chi flex justify-between gap-4"]}>
         <slot name="footer">
           <span aria-hidden="true">Ready</span>
         </slot>

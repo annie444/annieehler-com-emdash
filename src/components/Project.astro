@@ -24,9 +24,9 @@ const STATUS = {
 const status = data.project_status && STATUS[data.project_status];
 
 const heading =
-  "font-chi text-muted mb-1 text-sm font-bold tracking-wide uppercase";
+  "font-chi text-muted mb-1 font-bold tracking-wide uppercase";
 const button =
-  "border-ink inline-flex items-center gap-2 border-2 border-solid px-3 py-1.5 text-sm font-medium transition-colors";
+  "border-ink inline-flex items-center gap-2 border-2 border-solid px-2 py-1 font-medium transition-colors";
 ---
 
 <AccordionWindow title={data.title} open>
@@ -43,7 +43,7 @@ const button =
       data.problem && (
         <div>
           <h3 class={heading}>Problem</h3>
-          <p class="text-sm" {...edit.problem}>
+          <p {...edit.problem}>
             {data.problem}
           </p>
         </div>
@@ -54,7 +54,7 @@ const button =
         <div>
           <h3 class={heading}>Constraints</h3>
           <ul
-            class="list-disc space-y-1 pl-5 text-sm"
+            class="list-disc space-y-1 pl-5"
             {...edit.constraints}
           >
             {constraints.map(({ constraint }) => (
@@ -68,7 +68,7 @@ const button =
       data.approach && (
         <div>
           <h3 class={heading}>Approach</h3>
-          <p class="text-sm" {...edit.approach}>
+          <p {...edit.approach}>
             {data.approach}
           </p>
         </div>
@@ -78,7 +78,7 @@ const button =
       data.result && (
         <div>
           <h3 class={heading}>Result</h3>
-          <p class="text-sm" {...edit.result}>
+          <p {...edit.result}>
             {data.result}
           </p>
         </div>
@@ -118,7 +118,7 @@ const button =
         status && (
           <span
             class:list={[
-              "ml-auto rounded px-2 py-0.5 text-sm font-medium",
+              "ml-auto rounded px-2 py-1 font-medium",
               status.class,
             ]}
           >
@@ -132,7 +132,7 @@ const button =
       tags.length > 0 && (
         <ul class="flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <li class="border-ink bg-bar border-2 border-solid px-2 py-0.5 text-sm">
+            <li class="border-ink bg-bar border-2 border-solid px-2 py-1">
               {tag.label}
             </li>
           ))}

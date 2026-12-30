@@ -38,7 +38,7 @@
 }
 
 ::-webkit-scrollbar {
-  @apply bg-paper w-5.5;
+  @apply bg-paper h-[23px] w-5.5;
 }
 
 ::-webkit-scrollbar-track {
@@ -72,11 +72,23 @@
   border-style: solid;
 }
 
-::-webkit-scrollbar-button:horizontal:end:increment,
-::-webkit-scrollbar-button:horizontal:start:decrement,
-::-webkit-scrollbar-button:vertical:end:increment,
-::-webkit-scrollbar-button:vertical:start:decrement {
-  @apply block h-[23.38px] bg-no-repeat;
+::-webkit-scrollbar-track:horizontal {
+  border-top: 3px solid var(--color-ink);
+  border-left: 0;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  border-width: 2px 2px 0;
+}
+
+::-webkit-scrollbar-button {
+  @apply block h-[23.38px] w-[23.38px] bg-no-repeat;
+}
+
+/* Each end has a button for both directions; keep only the outer one */
+::-webkit-scrollbar-button:start:increment,
+::-webkit-scrollbar-button:end:decrement {
+  display: none;
 }
 
 ::-webkit-scrollbar-button:vertical:start {
