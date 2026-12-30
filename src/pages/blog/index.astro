@@ -2,7 +2,9 @@
 import { getEmDashCollection } from "emdash";
 import Document from "@components/icons/pixel/Document.astro";
 import Search from "@components/icons/pixel/Search.astro";
+import Rss from "@components/icons/pixel/Rss.astro";
 import Window from "@components/windows/Window.astro";
+import Button from "@components/ui/Button.astro";
 import Base from "@layouts/Base.astro";
 import { formatDate } from "@utils/date";
 
@@ -57,13 +59,13 @@ function tagUrl(tag: string): string {
     <Window title="Posts" variant="finder">
       <div
         slot="toolbar"
-        class="font-chi flex flex-wrap items-center gap-x-6 gap-y-2 py-1"
+        class="font-chi flex flex-wrap items-center py-1"
       >
-        <span class="text-muted" aria-hidden="true">~/blog</span>
+        <span class="text-muted text-lg mr-3 hidden sm:block" aria-hidden="true">~/blog</span>
         <form
           action="/blog"
           role="search"
-          class="border-ink bg-paper focus-within:outline-link flex items-center border-2 focus-within:outline-2"
+          class="flex items-center sm:gap-3 gap-1"
         >
           <input
             type="search"
@@ -71,17 +73,28 @@ function tagUrl(tag: string): string {
             value={query}
             placeholder="Search posts"
             aria-label="Search posts"
-            class="w-44 px-2 py-0.5 outline-none"
+            class="w-44 px-2 py-0.5 border-ink bg-paper border-2 focus-within:outline-2 focus-within:outline-link font-suse font-normal"
           />
           {activeTag && <input type="hidden" name="tag" value={activeTag} />}
-          <button
+          <Button
+            as="button"
             type="submit"
             aria-label="Search"
-            class="hover:bg-grey-dark cursor-pointer px-2 py-1"
+            class="hover:bg-grey-dark cursor-pointer px-2 py-1.5"
           >
             <Search size={16} class="fill-foreground" aria-hidden="true" />
-          </button>
+          </Button>
         </form>
+        <span class="ml-auto">
+          <Button
+            href="/rss.xml"
+            class="hover:bg-grey-dark cursor-pointer px-1.5 py-1.5 sm:py-0"
+            aria-label="Subscribe via RSS"
+          >
+            <span class="hidden sm:block">Subscribe</span>
+            <Rss size={16} class="fill-foreground" aria-hidden="true" />
+          </Button>
+        </span>
         {
           tags.length > 0 && (
             <nav class="flex flex-wrap gap-1" aria-label="Filter by tag">

@@ -11,6 +11,7 @@ Annie Ehler's portfolio and blog, styled like a classic Mac desktop. Built with 
 | Post | `/blog/:slug` |
 | Contact | `/contact` |
 | RSS | `/rss.xml` |
+| Sitemap | `/sitemap.xml` |
 
 ## Local development
 

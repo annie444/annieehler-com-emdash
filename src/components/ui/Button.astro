@@ -1,13 +1,15 @@
 ---
 /** A link styled as a System 8 push button. */
-import type { HTMLAttributes } from "astro/types";
+import type { Polymorphic } from "astro/types";
 
-type Props = HTMLAttributes<"a">;
+type AllowedTags = 'a' | 'button';
 
-const { class: className, ...rest } = Astro.props;
+type Props<Tag extends AllowedTags = 'a'> = Polymorphic<{ as: Tag }>;
+
+const { as: Tag = 'a', class: className, ...rest } = Astro.props;
 ---
 
-<a
+<Tag
   class:list={[
     "inline-flex items-center gap-2 px-2 py-1",
     "harsh-grey-dark border-foreground bg-grey-light border-2 border-solid",
@@ -18,4 +20,4 @@ const { class: className, ...rest } = Astro.props;
   {...rest}
 >
   <slot />
-</a>
+</Tag>

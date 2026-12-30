@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-12-29
+- The sitemap lists the home page at `/` and includes the blog.
+- The blog page links to the RSS feed.
+
 ## 0.2.0 - 2026-12-29
 - Pages open and close like classic Mac windows, with outlines zooming from the link you clicked.
 
