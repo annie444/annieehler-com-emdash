@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0 - 2026-12-29
+- Pages open and close like classic Mac windows, with outlines zooming from the link you clicked.
+
 ## 0.1.1 - 2026-12-29
 - Scrollbars show one whole arrow at each end instead of one and a half.
 

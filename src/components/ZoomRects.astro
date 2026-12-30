@@ -1,0 +1,160 @@
+---
+/**
+ * The classic Mac Finder "ZoomRects" page transition: dotted outlines jump from
+ * the clicked link to the next page's window, which then appears filled in.
+ * Going back, or up to a parent page, runs it in reverse.
+ *
+ * Built on cross-document view transitions. Browsers without them, and visitors
+ * who prefer reduced motion, get a plain page load.
+ */
+---
+
+{/* Wait for the whole page, so the incoming window can be measured */}
+<link rel="expect" href="#page-end" blocking="render" />
+
+<script is:inline>
+  (() => {
+    const KEY = "zoom-rects";
+    let clicked = null;
+
+    const box = (el) => {
+      const r = el?.getBoundingClientRect();
+      const visible = r?.width && r.bottom > 0 && r.top < innerHeight;
+      return visible ? [r.left, r.top, r.width, r.height] : null;
+    };
+    const windowBox = () =>
+      box(document.querySelector("main [data-window]")) ??
+      [0, 0, innerWidth, innerHeight];
+    const linkBox = (path) => {
+      for (const a of document.querySelectorAll("a[href]")) {
+        const r = a.origin === location.origin && a.pathname === path && box(a);
+        if (r) return r;
+      }
+      return [innerWidth / 2, innerHeight / 2, 0, 0];
+    };
+
+    addEventListener("click", (e) => (clicked = e.target.closest?.("a")), true);
+
+    // Leaving: remember where the link and the window are
+    addEventListener("pageswap", (e) => {
+      if (!e.viewTransition || !e.activation?.entry) return;
+      const { entry, from, navigationType } = e.activation;
+      const here = location.pathname;
+      const next = new URL(entry.url).pathname;
+      // Searching and filtering stay in the same window
+      if (next === here) return e.viewTransition.skipTransition();
+
+      const closing =
+        navigationType === "traverse"
+          ? entry.index < from.index
+          : here.startsWith(next.replace(/\/?$/, "/"));
+      const start = closing
+        ? windowBox()
+        : ((clicked?.pathname === next && box(clicked)) || linkBox(next));
+      sessionStorage.setItem(KEY, JSON.stringify({ closing, start, here }));
+    });
+
+    // Arriving: draw the outlines over the picture of the old page
+    addEventListener("pagereveal", (e) => {
+      const saved = sessionStorage.getItem(KEY);
+      sessionStorage.removeItem(KEY);
+      if (!e.viewTransition || !saved) return;
+      const { closing, start, here } = JSON.parse(saved);
+      const end = closing ? linkBox(here) : windowBox();
+
+      const overlay = document.createElement("div");
+      overlay.className = "zoom-rects";
+      overlay.setAttribute("aria-hidden", "true");
+      ["x", "y", "w", "h"].forEach((name, i) => {
+        overlay.style.setProperty(`--from-${name}`, `${start[i]}px`);
+        overlay.style.setProperty(`--to-${name}`, `${end[i]}px`);
+      });
+      overlay.innerHTML = "<i></i>".repeat(4);
+      document.body.append(overlay);
+
+      const root = document.documentElement;
+      root.dataset.zoom = closing ? "close" : "open";
+      const done = () => {
+        overlay.remove();
+        delete root.dataset.zoom;
+      };
+      e.viewTransition.finished.then(done, done);
+    });
+  })();
+</script>
+
+<style is:global>
+  :root {
+    --zoom-time: 240ms;
+    --zoom-lag: 30ms; /* between one outline and the next */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  .zoom-rects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    view-transition-name: zoom-rects;
+  }
+
+  .zoom-rects i {
+    position: absolute;
+    border: 2px dotted var(--color-ink);
+    animation: zoom-rect var(--zoom-time) steps(12) both;
+  }
+
+  .zoom-rects i:nth-child(2) {
+    animation-delay: var(--zoom-lag);
+  }
+
+  .zoom-rects i:nth-child(3) {
+    animation-delay: calc(2 * var(--zoom-lag));
+  }
+
+  .zoom-rects i:nth-child(4) {
+    animation-delay: calc(3 * var(--zoom-lag));
+  }
+
+  @keyframes zoom-rect {
+    from {
+      left: var(--from-x);
+      top: var(--from-y);
+      width: var(--from-w);
+      height: var(--from-h);
+    }
+    to {
+      left: var(--to-x);
+      top: var(--to-y);
+      width: var(--to-w);
+      height: var(--to-h);
+    }
+  }
+
+  /* One page is on screen while the outlines move; there is no crossfade */
+  [data-zoom]::view-transition-old(root),
+  [data-zoom]::view-transition-new(root),
+  [data-zoom]::view-transition-new(zoom-rects) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  [data-zoom="open"]::view-transition-new(root) {
+    animation: zoom-hide calc(var(--zoom-time) + 3 * var(--zoom-lag));
+  }
+
+  [data-zoom="close"]::view-transition-old(root) {
+    animation: zoom-hide calc(var(--zoom-time) + 3 * var(--zoom-lag));
+  }
+
+  @keyframes zoom-hide {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+</style>
