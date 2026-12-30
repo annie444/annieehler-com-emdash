@@ -1,0 +1,26 @@
+---
+import { Blocks, defineBlockComponents, type BlockComponents } from "emdash/ui";
+
+import type { PageLayoutBlock } from "../../emdash-env";
+import Project from "@components/blocks/Project.astro";
+import Contact from "@components/blocks/Contact.astro";
+import Experience from "@components/blocks/Experience.astro";
+import Window from "@components/blocks/Window.astro";
+import Skills from "@components/blocks/Skills.astro";
+
+interface Props {
+	value?: PageLayoutBlock[] | null;
+}
+
+const { value } = Astro.props;
+
+const pageComponents: BlockComponents<PageLayoutBlock> = defineBlockComponents<PageLayoutBlock>({
+	portfolio_contact: Contact,
+	portfolio_project: Project,
+	portfolio_experience: Experience,
+	portfolio_window: Window,
+	portfolio_skills: Skills,
+});
+---
+
+<Blocks {value} components={pageComponents} />

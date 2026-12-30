@@ -2,9 +2,12 @@
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import { Icon } from 'astro-icon/components'
 import { Font } from "astro:assets";
-import { getSocialLinks } from "../utils/social";
+import type { Menu, SiteSettings, MenuItem } from "emdash";
+
+import { getSocialLinks } from "@utils/social";
+import Header from "@components/Header.astro";
+
 import "../styles/global.css";
 import "../styles/tokens.css";
 import "../styles/prose.css";
@@ -31,14 +34,15 @@ const {
 	type = "website",
 	content,
 } = Astro.props;
+
 const [settingsResult, menuResult, footerMenuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary"),
 	getMenuWithCacheHint("footer"),
 ]);
-const settings = settingsResult.data;
-const menu = menuResult.data;
-const footerMenu = footerMenuResult.data;
+const settings: Partial<SiteSettings> = settingsResult.data;
+const menu: Menu | null = menuResult.data;
+const footerMenu: Menu | null = footerMenuResult.data;
 if (Astro.cache?.enabled) {
 	Astro.cache.set(settingsResult.cacheHint);
 	Astro.cache.set(menuResult.cacheHint);
@@ -75,7 +79,7 @@ const pageCtx = createPublicPageContext({
 
 const isLoggedIn = Boolean(Astro.locals.user);
 
-const menuItems = (menu?.items ?? []).filter((item) => item.label.trim());
+const menuItems: MenuItem[] = (menu?.items ?? []).filter((item) => item.label.trim());
 
 const TRAILING_SLASHES = /\/+$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASHES, "") || "/";
@@ -171,45 +175,7 @@ const year = new Date().getFullYear();
 
 	<body class="font-suse bg-pink-100 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50">
 		<EmDashBodyStart page={pageCtx} />
-		<div class="h-14"></div>
-		<header
-  		class="font-chi fixed top-0 left-0 z-10 flex w-full justify-between border-b border-solid border-b-neutral-300 bg-neutral-50 px-2 text-lg dark:border-b-neutral-700 dark:bg-neutral-800"
-		>
-			<div class="flex flex-row items-center">
-    	<div
-      	class="flex flex-row items-center border-r border-solid border-r-neutral-900 py-1 pr-2 font-semibold dark:border-r-neutral-100"
-    	>
-      	<Icon name="ph:command" width="1rem" height="1rem" class="mr-2" />
-      	{title}
-    	</div>
-      {
-      	(menuItems.length > 0 || isLoggedIn) && (
-					<nav class="flex flex-row items-center" aria-label="Main">
-						{menuItems.map((item) => (
-							<a
-								class="border-r border-solid border-r-neutral-900 px-3 py-1 no-underline dark:border-r-neutral-100"
-								href={item.url}
-								target={item.target}
-								rel={
-									item.target === "_blank"
-										? "noopener noreferrer"
-										: undefined
-								}
-								aria-current={isCurrent(item.url) ? "page" : undefined}
-							>
-								{item.label}
-							</a>
-						))}
-						{isLoggedIn && (
-							<a href="/_emdash/admin" class="site-nav__admin">
-								Admin
-							</a>
-						)}
-					</nav>
-					)
-      }
-  	</div>
-		</header>
+		<Header title={title ?? siteTitle} menuItems={menuItems} isLoggedIn={isLoggedIn} />
 
 		<main id="main" tabindex="-1">
 			<slot />
@@ -402,14 +368,6 @@ const year = new Date().getFullYear();
 					padding: 0;
 				}
 
-				/*
-				 * Design tokens live in src/styles/tokens.css. Colors are
-				 * defined with light-dark(); these rules pin the scheme when
-				 * the footer switcher sets an explicit choice. With no class,
-				 * color-scheme: light dark follows the OS preference. The
-				 * @supports guard keeps the toggle from forcing dark UA form
-				 * controls on browsers stuck on the plain-light fallback.
-				 */
 				@supports (color: light-dark(#000, #fff)) {
 					:root.light {
 						color-scheme: light;
@@ -426,7 +384,6 @@ const year = new Date().getFullYear();
 					text-size-adjust: 100%;
 				}
 			}
-
 
 			/* EmDash's image component gives its plain <img> fallback an unlayered height */
 			.media img.emdash-image-media {

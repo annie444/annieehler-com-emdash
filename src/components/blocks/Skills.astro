@@ -1,0 +1,22 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+
+import type { PageLayoutBlock } from "../../../emdash-env";
+
+type SkillsBlock = Extract<PageLayoutBlock, { _type: "portfolio_skills" }>;
+type Props = BlockComponentProps<SkillsBlock>;
+
+const { value } = Astro.props as Props;       
+
+const category = value.category.trim();
+const skills = value.skills ?? [];
+---
+
+<h3 class="font-chi text-foreground-dim text-lg font-semibold tracking-wide">{category}</h3>
+<div class="flex flex-wrap gap-2">
+  {skills.map(({ skill }) => (
+    <div class="inline-flex items-center gap-2 px-2 py-1 border-2 border-solid border-neutral-900 bg-neutral-100 dark:border-neutral-100 dark:bg-neutral-900 text-base font-medium font-chi">
+      {skill}
+    </div>
+  ))}
+</div>

@@ -3,72 +3,231 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type {
+  BylineSummary,
+  ContentBylineCredit,
+  TaxonomyTerm,
+  PortableTextBlock,
+} from "emdash";
 
-export interface Project {
-  id: string;
-  slug: string | null;
-  status: string;
+export interface PageCtaPortfolioWindowV1Block {
+  _type: "portfolio_window";
+  _version: 1;
+  _key: string;
   title: string;
-  featured_image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  summary?: string;
-  year?: string;
-  url?: string;
-  featured?: boolean;
-  content?: PortableTextBlock[];
-  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption"?: string | null }[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
+  body: string;
 }
 
-export interface PageLayoutPortfolioStatementV1Block {
-  _type: "portfolio_statement";
+export type PageCtaPortfolioWindowBlock = PageCtaPortfolioWindowV1Block;
+
+export type PageCtaBlock = PageCtaPortfolioWindowBlock;
+
+export interface PageSkillsPortfolioSkillsV1Block {
+  _type: "portfolio_skills";
   _version: 1;
   _key: string;
-  "text": string;
-  "label"?: string | null;
+  category: string;
+  skills?: { skill: string }[] | null;
 }
 
-export type PageLayoutPortfolioStatementBlock = PageLayoutPortfolioStatementV1Block;
+export type PageSkillsPortfolioSkillsBlock = PageSkillsPortfolioSkillsV1Block;
 
-export interface PageLayoutPortfolioSelectedWorkV1Block {
-  _type: "portfolio_selected_work";
+export type PageSkillsBlock = PageSkillsPortfolioSkillsBlock;
+
+export interface PageWorkExperiencePortfolioExperienceV1Block {
+  _type: "portfolio_experience";
   _version: 1;
   _key: string;
-  "heading": string;
+  company: string;
+  role: string;
+  location?: string | null;
+  start_date: string;
+  end_date?: string | null;
+  description: string;
+  link?: string | null;
+  highlights?: { highlight: string }[] | null;
+  tags?: { tag: string }[] | null;
 }
 
-export type PageLayoutPortfolioSelectedWorkBlock = PageLayoutPortfolioSelectedWorkV1Block;
+export type PageWorkExperiencePortfolioExperienceBlock =
+  PageWorkExperiencePortfolioExperienceV1Block;
 
-export interface PageLayoutPortfolioClientsV1Block {
-  _type: "portfolio_clients";
+export type PageWorkExperienceBlock =
+  PageWorkExperiencePortfolioExperienceBlock;
+
+export interface PageProjectsPortfolioProjectV1Block {
+  _type: "portfolio_project";
   _version: 1;
   _key: string;
-  "heading": string;
-  "clients": { "name": string }[];
+  title: string;
+  project_status?: "completed" | "in-progress" | "archived" | null;
+  description: string;
+  problem?: string | null;
+  constraints?: { constraint: string }[] | null;
+  approach?: string | null;
+  result?: string | null;
+  code_url?: string | null;
+  live_url?: string | null;
+  screenshots?:
+  | {
+    image: {
+      id: string;
+      src?: string;
+      alt?: string;
+      caption?: string;
+      width?: number;
+      height?: number;
+      filename?: string;
+      mimeType?: string;
+      blurhash?: string;
+      dominantColor?: string;
+      focalX?: number;
+      focalY?: number;
+      provider?: string;
+      previewUrl?: string;
+      meta?: Record<string, unknown>;
+      darkVariant?: {
+        id: string;
+        src?: string;
+        alt?: string;
+        caption?: string;
+        width?: number;
+        height?: number;
+        filename?: string;
+        mimeType?: string;
+        blurhash?: string;
+        dominantColor?: string;
+        focalX?: number;
+        focalY?: number;
+        provider?: string;
+        previewUrl?: string;
+        meta?: Record<string, unknown>;
+      };
+    };
+  }[]
+  | null;
+  tags?: { tag: string }[] | null;
 }
 
-export type PageLayoutPortfolioClientsBlock = PageLayoutPortfolioClientsV1Block;
+export type PageProjectsPortfolioProjectBlock =
+  PageProjectsPortfolioProjectV1Block;
+
+export type PageProjectsBlock = PageProjectsPortfolioProjectBlock;
+
+export interface PageLayoutPortfolioProjectV1Block {
+  _type: "portfolio_project";
+  _version: 1;
+  _key: string;
+  title: string;
+  project_status?: "completed" | "in-progress" | "archived" | null;
+  description: string;
+  problem?: string | null;
+  constraints?: { constraint: string }[] | null;
+  approach?: string | null;
+  result?: string | null;
+  code_url?: string | null;
+  live_url?: string | null;
+  screenshots?:
+  | {
+    image: {
+      id: string;
+      src?: string;
+      alt?: string;
+      caption?: string;
+      width?: number;
+      height?: number;
+      filename?: string;
+      mimeType?: string;
+      blurhash?: string;
+      dominantColor?: string;
+      focalX?: number;
+      focalY?: number;
+      provider?: string;
+      previewUrl?: string;
+      meta?: Record<string, unknown>;
+      darkVariant?: {
+        id: string;
+        src?: string;
+        alt?: string;
+        caption?: string;
+        width?: number;
+        height?: number;
+        filename?: string;
+        mimeType?: string;
+        blurhash?: string;
+        dominantColor?: string;
+        focalX?: number;
+        focalY?: number;
+        provider?: string;
+        previewUrl?: string;
+        meta?: Record<string, unknown>;
+      };
+    };
+  }[]
+  | null;
+  tags?: { tag: string }[] | null;
+}
+
+export type PageLayoutPortfolioProjectBlock = PageLayoutPortfolioProjectV1Block;
 
 export interface PageLayoutPortfolioContactV1Block {
   _type: "portfolio_contact";
   _version: 1;
   _key: string;
-  "heading": string;
-  "label"?: string | null;
-  "intro"?: string | null;
-  "email": string;
-  "email_label"?: string | null;
-  "details"?: { "label": string; "text": string; "note"?: string | null }[] | null;
+  heading: string;
+  label?: string | null;
+  intro?: string | null;
+  email: string;
+  email_label?: string | null;
+  details?: { label: string; text: string; note?: string | null }[] | null;
 }
 
 export type PageLayoutPortfolioContactBlock = PageLayoutPortfolioContactV1Block;
 
-export type PageLayoutBlock = PageLayoutPortfolioStatementBlock | PageLayoutPortfolioSelectedWorkBlock | PageLayoutPortfolioClientsBlock | PageLayoutPortfolioContactBlock;
+export interface PageLayoutPortfolioExperienceV1Block {
+  _type: "portfolio_experience";
+  _version: 1;
+  _key: string;
+  company: string;
+  role: string;
+  location?: string | null;
+  start_date: string;
+  end_date?: string | null;
+  description: string;
+  link?: string | null;
+  highlights?: { highlight: string }[] | null;
+  tags?: { tag: string }[] | null;
+}
+
+export type PageLayoutPortfolioExperienceBlock =
+  PageLayoutPortfolioExperienceV1Block;
+
+export interface PageLayoutPortfolioWindowV1Block {
+  _type: "portfolio_window";
+  _version: 1;
+  _key: string;
+  title: string;
+  body: string;
+}
+
+export type PageLayoutPortfolioWindowBlock = PageLayoutPortfolioWindowV1Block;
+
+export interface PageLayoutPortfolioSkillsV1Block {
+  _type: "portfolio_skills";
+  _version: 1;
+  _key: string;
+  category: string;
+  skills?: { skill: string }[] | null;
+}
+
+export type PageLayoutPortfolioSkillsBlock = PageLayoutPortfolioSkillsV1Block;
+
+export type PageLayoutBlock =
+  | PageLayoutPortfolioProjectBlock
+  | PageLayoutPortfolioContactBlock
+  | PageLayoutPortfolioExperienceBlock
+  | PageLayoutPortfolioWindowBlock
+  | PageLayoutPortfolioSkillsBlock;
 
 export interface Page {
   id: string;
@@ -76,6 +235,10 @@ export interface Page {
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  cta?: PageCtaBlock[];
+  skills?: PageSkillsBlock[];
+  work_experience?: PageWorkExperienceBlock[];
+  projects?: PageProjectsBlock[];
   layout?: PageLayoutBlock[];
   createdAt: Date;
   updatedAt: Date;
@@ -87,7 +250,6 @@ export interface Page {
 
 declare module "emdash" {
   interface EmDashCollections {
-    projects: Project;
     pages: Page;
   }
 }
